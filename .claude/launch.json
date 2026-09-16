@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "diretivas",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "diretivas", "run", "start", "--", "--port", "4300"],
+      "port": 4300
+    },
+    {
+      "name": "pipes",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "pipes", "run", "start", "--", "--port", "4301"],
+      "port": 4301
+    },
+    {
+      "name": "reactive-forms",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "reactive-forms", "run", "start", "--", "--port", "4302"],
+      "port": 4302
+    }
+  ]
+}

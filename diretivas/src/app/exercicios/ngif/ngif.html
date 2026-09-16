@@ -1,0 +1,20 @@
+<div class="enunciado">
+  <h6>Exercício: disponibilidade do produto</h6>
+  <ol>
+    <li>Mostre "Em estoque: N unidade(s)." quando <code>produto().estoque &gt; 0</code>, senão "Produto esgotado." — use <code>&#64;if/&#64;else</code>.</li>
+    <li>Ao clicar no botão, mostre um parágrafo extra com detalhes apenas quando <code>mostrarDetalhes()</code> for verdadeiro — use <code>&#64;if</code>.</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/ngif.ts</code>.</p>
+</div>
+
+<p>{{ produto().nome }}</p>
+
+<!-- TODO 1: substitua esta linha por um bloco @if/@else -->
+<p>??? (implemente a condição de estoque aqui)</p>
+
+<button (click)="toggleDetalhes()">
+  {{ mostrarDetalhes() ? 'Ocultar' : 'Mostrar' }} detalhes
+</button>
+
+<!-- TODO 2: envolva o parágrafo abaixo em um bloco @if -->
+<p>Detalhes: produto sujeito à disponibilidade do fornecedor.</p>

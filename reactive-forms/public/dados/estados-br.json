@@ -1,0 +1,6 @@
+[
+  { "id": 1, "sigla": "SP", "nome": "São Paulo" },
+  { "id": 2, "sigla": "RJ", "nome": "Rio de Janeiro" },
+  { "id": 3, "sigla": "MG", "nome": "Minas Gerais" },
+  { "id": 4, "sigla": "PR", "nome": "Paraná" }
+]

@@ -1,0 +1,22 @@
+<h6>Exercício: formulário de feedback usando BaseForm (solução)</h6>
+
+<form [formGroup]="formulario" (ngSubmit)="aoSubmeter()">
+  <div class="campo">
+    <label for="nota">Nota (1 a 5)</label>
+    <input id="nota" type="number" min="1" max="5" formControlName="nota" />
+    <app-error-msg [control]="formulario.get('nota')!" label="Nota" />
+  </div>
+
+  <div class="campo">
+    <label for="mensagem">Mensagem</label>
+    <textarea id="mensagem" formControlName="mensagem"></textarea>
+    <app-error-msg [control]="formulario.get('mensagem')!" label="Mensagem" />
+  </div>
+
+  <button type="submit">Enviar feedback</button>
+  <button type="button" (click)="resetar()">Limpar</button>
+</form>
+
+@if (resultado) {
+  <pre>{{ resultado }}</pre>
+}

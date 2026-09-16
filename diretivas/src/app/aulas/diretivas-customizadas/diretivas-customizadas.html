@@ -1,0 +1,34 @@
+<p appFundoAmarelo>Texto com fundo amarelo.</p>
+
+<button appFundoAmarelo>Botão com fundo amarelo.</button>
+
+<p appHighlightMouse>Texto com highlight quando passo o mouse.</p>
+
+<p [appHighlight]="'red'" [defaultColor]="'grey'">
+  Texto com highlight com cores customizadas.
+</p>
+
+<h5>Diretiva estrutural customizada — ngElse</h5>
+
+<div *appNgElse="mostrarCursos()">
+  Não existem cursos para serem listados (via diretiva customizada *appNgElse).
+</div>
+@if (mostrarCursos()) {
+  <div>Lista de cursos aqui (via &#64;if nativo).</div>
+}
+
+<br />
+<button (click)="onMostrarCursos()">Mostrar ou esconder cursos</button>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  O <code>&#64;if/&#64;else</code> nativo cobre a grande maioria dos casos que
+  motivavam diretivas estruturais customizadas como esta <code>*appNgElse</code> —
+  por isso ela hoje é mais uma lição de "como o Angular funciona por baixo do
+  capô" do que algo que você escreveria no dia a dia. Ainda assim, ela continua
+  funcionando igual: recebe <code>TemplateRef</code>/<code>ViewContainerRef</code>
+  via <code>inject()</code> em vez de construtor, e os <code>fundoAmarelo</code>/
+  <code>highlight</code>/<code>highlightMouse</code> trocaram
+  <code>&#64;HostListener</code>/<code>&#64;HostBinding</code> decorados pelo
+  objeto de metadados <code>host</code> do próprio <code>&#64;Directive</code>.
+</p>

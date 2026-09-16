@@ -1,0 +1,45 @@
+<form [formGroup]="formulario">
+  <div class="campo">
+    <label for="cargo">Cargo</label>
+    <select id="cargo" formControlName="cargo" [compareWith]="compararCargos">
+      @for (cargo of cargos; track cargo.nome + cargo.nivel) {
+        <option [ngValue]="cargo">{{ cargo.desc }}</option>
+      }
+    </select>
+    <button type="button" (click)="selecionarCargoPadrao()">Selecionar "Dev Pleno" via código</button>
+  </div>
+
+  <div class="campo">
+    <label for="tecnologias">Tecnologias (múltiplo)</label>
+    <select id="tecnologias" multiple formControlName="tecnologias">
+      @for (tecnologia of tecnologias; track tecnologia.nome) {
+        <option [value]="tecnologia.nome">{{ tecnologia.desc }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="campo">
+    <span>Newsletter</span>
+    @for (opcao of newsletterOpcoes; track opcao.valor) {
+      <label class="opcao">
+        <input type="radio" [value]="opcao.valor" formControlName="newsletter" />
+        {{ opcao.desc }}
+      </label>
+    }
+  </div>
+
+  <label class="opcao">
+    <input type="checkbox" formControlName="termos" />
+    Aceito os termos
+  </label>
+</form>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  <code>[ngValue]</code> + <code>[compareWith]</code> (para comparar objetos por
+  valor, não por referência), select múltiplo e radio button não mudaram de
+  sintaxe. A adaptação real está no campo "termos": o curso original usava
+  <code>Validators.pattern('true')</code> como gambiarra para forçar um checkbox
+  marcado — hoje existe <code>Validators.requiredTrue</code>, feito exatamente
+  para isso.
+</p>

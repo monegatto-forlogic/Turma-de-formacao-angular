@@ -1,0 +1,29 @@
+<form [formGroup]="formulario">
+  <div class="campo">
+    <label for="cep">CEP</label>
+    <input id="cep" type="text" formControlName="cep" placeholder="somente números" />
+    <app-error-msg [control]="formulario.controls.cep" label="CEP" />
+  </div>
+
+  <div class="campo">
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" />
+    <app-error-msg [control]="formulario.controls.email" label="Email" />
+  </div>
+
+  <div class="campo">
+    <label for="confirmarEmail">Confirmar email</label>
+    <input id="confirmarEmail" type="email" formControlName="confirmarEmail" />
+    <app-error-msg [control]="formulario.controls.confirmarEmail" label="Confirmar email" />
+  </div>
+</form>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  <code>FormValidations.cepValidator</code> (validador síncrono simples) e
+  <code>FormValidations.equalsTo</code> (validador cruzado entre dois campos)
+  continuam funcionando exatamente como no curso original — a única mudança é a
+  tipagem: agora recebem <code>AbstractControl&lt;string | null&gt;</code> em vez
+  de <code>FormControl</code> não tipado, e retornam <code>ValidationErrors | null</code>
+  em vez de um objeto solto.
+</p>

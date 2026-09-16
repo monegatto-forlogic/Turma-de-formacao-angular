@@ -1,0 +1,16 @@
+<div class="enunciado">
+  <h6>Exercício: email precisa já estar cadastrado</h6>
+  <ol>
+    <li>Complete <code>validarDisponivel</code> em <code>validador-assincrono.ts</code> usando <code>this.verificaEmail.verificarEmail(...)</code>.</li>
+    <li>Teste com <code>loiane&#64;email.com</code> (já cadastrado — deve passar) e com um email qualquer (deve falhar).</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/validador-assincrono.ts</code>.</p>
+</div>
+
+<form [formGroup]="formulario">
+  <div class="campo">
+    <label for="emailRecuperacao">Email para recuperação de senha</label>
+    <input id="emailRecuperacao" type="email" formControlName="emailRecuperacao" placeholder="loiane@email.com" />
+    <app-error-msg [control]="formulario.controls.emailRecuperacao" label="Email" />
+  </div>
+</form>

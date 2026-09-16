@@ -1,0 +1,17 @@
+<div class="enunciado">
+  <h6>Exercício: ficha de produto</h6>
+  <ol>
+    <li>Importe e aplique <code>titlecase</code> no nome do produto.</li>
+    <li>Aplique <code>currency:'BRL'</code> no preço e no preço com desconto.</li>
+    <li>Aplique <code>percent</code> no desconto.</li>
+    <li>Aplique <code>date:'longDate'</code> na data de disponibilidade.</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/pipes-embutidos.ts</code>.</p>
+</div>
+
+<!-- TODO: aplique os pipes indicados no enunciado -->
+<p>{{ produto.nome }}</p>
+<p>Preço: {{ produto.preco }}</p>
+<p>Desconto: {{ produto.desconto }}</p>
+<p>Preço com desconto: {{ precoComDesconto }}</p>
+<p>Disponível desde: {{ produto.disponivelDesde }}</p>

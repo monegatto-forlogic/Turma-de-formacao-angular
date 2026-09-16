@@ -1,0 +1,10 @@
+# Cada módulo é um workspace Angular independente
+*/node_modules/
+*/dist/
+*/.angular/
+*/.vscode/
+*/npm-debug.log*
+
+# Sistema
+.DS_Store
+Thumbs.db

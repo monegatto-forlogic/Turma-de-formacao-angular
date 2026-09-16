@@ -1,0 +1,15 @@
+<h6>Exercício: confirmação de senha (solução)</h6>
+
+<form [formGroup]="formulario">
+  <div class="campo">
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" formControlName="senha" />
+    <app-error-msg [control]="formulario.controls.senha" label="Senha" />
+  </div>
+
+  <div class="campo">
+    <label for="confirmarSenha">Confirmar senha</label>
+    <input id="confirmarSenha" type="password" formControlName="confirmarSenha" />
+    <app-error-msg [control]="formulario.controls.confirmarSenha" label="Confirmar senha" />
+  </div>
+</form>

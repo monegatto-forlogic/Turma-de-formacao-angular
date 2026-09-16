@@ -1,0 +1,12 @@
+<h6>Exercício: lista de tarefas com [ngClass] (solução)</h6>
+
+<ul>
+  @for (tarefa of tarefas(); track tarefa.descricao) {
+    <li
+      [ngClass]="{ concluida: tarefa.concluida }"
+      (click)="toggle(tarefa)"
+    >
+      {{ tarefa.descricao }}
+    </li>
+  }
+</ul>

@@ -1,0 +1,33 @@
+<h2>ng-content (projeção de conteúdo)</h2>
+
+<section class="aula">
+  <h3>Aula</h3>
+
+  <app-ng-content>
+    Conteúdo passado para o componente sem slot nomeado.
+    <app-operador-elvis />
+  </app-ng-content>
+
+  <app-ng-content>
+    <div class="titulo">Título do Painel</div>
+    <div class="corpo">Conteúdo passado para o componente.</div>
+    <div class="corpo">Conteúdo passado para o componente 2.</div>
+  </app-ng-content>
+</section>
+
+<section class="exercicio">
+  <h3>Exercício</h3>
+  <div class="enunciado">
+    <h6>Exercício: card com título e rodapé projetados</h6>
+    <ol>
+      <li>Abra <code>exercicios/ng-content/ng-content.html</code> e adicione dois <code>&lt;ng-content&gt;</code> nomeados (<code>select=".card-titulo"</code> e <code>select=".card-rodape-conteudo"</code>), além do padrão já existente.</li>
+      <li>Quando pronto, "Card de exemplo" e "Rodapé do card" (abaixo) devem aparecer nos lugares certos.</li>
+    </ol>
+    <p class="dica-solucao">Solução de referência em <code>exercicios/ng-content/solucao/ng-content.ts</code>.</p>
+  </div>
+  <app-ex-ng-content>
+    <div class="card-titulo">Card de exemplo</div>
+    Conteúdo livre projetado no slot padrão (sem seletor).
+    <div class="card-rodape-conteudo">Rodapé do card</div>
+  </app-ex-ng-content>
+</section>

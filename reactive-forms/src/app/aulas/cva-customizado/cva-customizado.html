@@ -1,0 +1,19 @@
+<form [formGroup]="formulario">
+  <app-input-field
+    id="apelido"
+    label="Apelido"
+    formControlName="apelido"
+    [control]="formulario.controls.apelido"
+  />
+</form>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  <code>app-input-field</code> é um <code>ControlValueAccessor</code> customizado
+  (a mesma técnica do curso original) — por isso funciona com
+  <code>formControlName</code> como se fosse um <code>&lt;input&gt;</code> nativo.
+  A adaptação foi remover o <code>[(ngModel)]</code> interno que o componente
+  original usava para "traduzir" o valor (misturar template-driven dentro de um
+  CVA reativo era um dos pontos confusos da versão antiga) — agora ele lê/escreve
+  o valor diretamente via <code>writeValue</code>/evento <code>(input)</code>.
+</p>

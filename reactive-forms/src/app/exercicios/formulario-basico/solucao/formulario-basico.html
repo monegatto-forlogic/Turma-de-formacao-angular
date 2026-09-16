@@ -1,0 +1,35 @@
+<h6>Exercício: cadastro de contato (solução)</h6>
+
+<form [formGroup]="formulario" (ngSubmit)="aoSubmeter()">
+  <div class="campo">
+    <label for="nome">Nome</label>
+    <input id="nome" type="text" formControlName="nome" />
+    <app-error-msg [control]="formulario.controls.nome" label="Nome" />
+  </div>
+
+  <div class="campo">
+    <label for="telefone">Telefone (DDD + número)</label>
+    <input id="telefone" type="text" formControlName="telefone" placeholder="11987654321" />
+    <app-error-msg [control]="formulario.controls.telefone" label="Telefone" />
+  </div>
+
+  <fieldset formGroupName="endereco">
+    <legend>Endereço</legend>
+    <div class="campo">
+      <label for="rua">Rua</label>
+      <input id="rua" type="text" formControlName="rua" />
+      <app-error-msg [control]="formulario.controls.endereco.controls.rua" label="Rua" />
+    </div>
+    <div class="campo">
+      <label for="cidade">Cidade</label>
+      <input id="cidade" type="text" formControlName="cidade" />
+      <app-error-msg [control]="formulario.controls.endereco.controls.cidade" label="Cidade" />
+    </div>
+  </fieldset>
+
+  <button type="submit">Salvar contato</button>
+</form>
+
+@if (enviado) {
+  <pre>{{ enviado }}</pre>
+}

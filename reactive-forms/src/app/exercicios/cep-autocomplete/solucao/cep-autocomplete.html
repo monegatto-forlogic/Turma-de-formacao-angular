@@ -1,0 +1,17 @@
+<h6>Exercício: só cidade/estado — versão enxuta (solução)</h6>
+
+<form [formGroup]="formulario">
+  <div class="campo">
+    <label for="cep">CEP</label>
+    <input id="cep" type="text" formControlName="cep" placeholder="20040020" />
+    <app-error-msg [control]="formulario.controls.cep" label="CEP" />
+  </div>
+  <div class="campo">
+    <label for="cidade">Cidade</label>
+    <input id="cidade" type="text" formControlName="cidade" />
+  </div>
+  <div class="campo">
+    <label for="estado">Estado</label>
+    <input id="estado" type="text" formControlName="estado" />
+  </div>
+</form>

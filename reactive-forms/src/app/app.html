@@ -1,0 +1,19 @@
+<div class="layout">
+  <aside class="sidebar">
+    <h1>{{ title }}</h1>
+    <p class="subtitulo">
+      <a href="https://loiane.training/cursos/angular" target="_blank" rel="noopener">Curso Angular</a>
+      — adaptado para Angular 20
+    </p>
+
+    <nav>
+      @for (item of navegacao; track item.path) {
+        <a [routerLink]="item.path" routerLinkActive="ativo">{{ item.titulo }}</a>
+      }
+    </nav>
+  </aside>
+
+  <main class="conteudo">
+    <router-outlet />
+  </main>
+</div>

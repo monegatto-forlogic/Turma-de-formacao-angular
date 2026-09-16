@@ -1,0 +1,52 @@
+<form [formGroup]="formulario" (ngSubmit)="aoSubmeter()">
+  <div class="campo">
+    <label for="nome">Nome</label>
+    <input id="nome" type="text" formControlName="nome" />
+    <app-error-msg [control]="formulario.controls.nome" label="Nome" />
+  </div>
+
+  <div class="campo">
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" />
+    <app-error-msg [control]="formulario.controls.email" label="Email" />
+  </div>
+
+  <fieldset formGroupName="endereco">
+    <legend>Endereço</legend>
+
+    <div class="campo">
+      <label for="rua">Rua</label>
+      <input id="rua" type="text" formControlName="rua" />
+      <app-error-msg [control]="formulario.controls.endereco.controls.rua" label="Rua" />
+    </div>
+
+    <div class="campo">
+      <label for="numero">Número</label>
+      <input id="numero" type="text" formControlName="numero" />
+      <app-error-msg [control]="formulario.controls.endereco.controls.numero" label="Número" />
+    </div>
+
+    <div class="campo">
+      <label for="bairro">Bairro</label>
+      <input id="bairro" type="text" formControlName="bairro" />
+      <app-error-msg [control]="formulario.controls.endereco.controls.bairro" label="Bairro" />
+    </div>
+  </fieldset>
+
+  <button type="submit">Enviar</button>
+</form>
+
+@if (enviado) {
+  <pre>{{ enviado }}</pre>
+}
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  A API do <code>FormBuilder</code>/<code>FormGroup</code>/<code>Validators</code>
+  é a mesma do curso original. A grande adaptação é a tipagem: com
+  <code>formBuilder.nonNullable.group({{ '{' }}...{{ '}' }})</code>, o TypeScript
+  infere automaticamente que <code>formulario.controls.nome</code> é um
+  <code>FormControl&lt;string&gt;</code> (nunca <code>null</code>) — no curso
+  original, <code>formulario: FormGroup</code> era genérico e
+  <code>formulario.get('nome').value</code> tinha tipo <code>any</code>.
+</p>

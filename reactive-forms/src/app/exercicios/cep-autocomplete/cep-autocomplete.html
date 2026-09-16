@@ -1,0 +1,24 @@
+<div class="enunciado">
+  <h6>Exercício: só cidade/estado (versão enxuta)</h6>
+  <ol>
+    <li>Implemente no construtor de <code>cep-autocomplete.ts</code> a assinatura de <code>statusChanges</code> do CEP e o preenchimento automático de cidade/estado.</li>
+    <li>Teste com um CEP válido, como <code>20040020</code>.</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/cep-autocomplete.ts</code>.</p>
+</div>
+
+<form [formGroup]="formulario">
+  <div class="campo">
+    <label for="cep">CEP</label>
+    <input id="cep" type="text" formControlName="cep" placeholder="20040020" />
+    <app-error-msg [control]="formulario.controls.cep" label="CEP" />
+  </div>
+  <div class="campo">
+    <label for="cidade">Cidade</label>
+    <input id="cidade" type="text" formControlName="cidade" />
+  </div>
+  <div class="campo">
+    <label for="estado">Estado</label>
+    <input id="estado" type="text" formControlName="estado" />
+  </div>
+</form>

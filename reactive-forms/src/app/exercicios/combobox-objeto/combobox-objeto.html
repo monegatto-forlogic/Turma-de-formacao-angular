@@ -1,0 +1,26 @@
+<div class="enunciado">
+  <h6>Exercício: seletor de país + termo de uso</h6>
+  <ol>
+    <li>No campo <code>aceite</code>, adicione o validador que exige que o checkbox esteja marcado.</li>
+    <li>Observe "Formulário válido" abaixo virar <code>false</code> enquanto o checkbox estiver desmarcado.</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/combobox-objeto.ts</code>.</p>
+</div>
+
+<form [formGroup]="formulario">
+  <div class="campo">
+    <label for="pais">País</label>
+    <select id="pais" formControlName="pais" [compareWith]="compararPaises">
+      @for (pais of paises; track pais.sigla) {
+        <option [ngValue]="pais">{{ pais.nome }}</option>
+      }
+    </select>
+  </div>
+
+  <label class="opcao">
+    <input type="checkbox" formControlName="aceite" />
+    Aceito os termos de uso
+  </label>
+</form>
+
+<p>Formulário válido: {{ formulario.valid }}</p>

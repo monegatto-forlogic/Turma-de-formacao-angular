@@ -1,0 +1,15 @@
+<h6>Exercício: status do pedido (solução)</h6>
+
+@switch (status()) {
+  @case ('pendente') {
+    <p>🟡 Pedido pendente</p>
+  }
+  @case ('enviado') {
+    <p>🚚 Pedido enviado</p>
+  }
+  @case ('entregue') {
+    <p>✅ Pedido entregue</p>
+  }
+}
+
+<button (click)="avancar()">Avançar status</button>

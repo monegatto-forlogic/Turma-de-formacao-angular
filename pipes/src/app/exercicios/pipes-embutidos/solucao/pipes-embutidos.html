@@ -1,0 +1,6 @@
+<h6>Exercício: ficha de produto (solução)</h6>
+<p>{{ produto.nome | titlecase }}</p>
+<p>Preço: {{ produto.preco | currency: 'BRL' }}</p>
+<p>Desconto: {{ produto.desconto | percent }}</p>
+<p>Preço com desconto: {{ precoComDesconto | currency: 'BRL' }}</p>
+<p>Disponível desde: {{ produto.disponivelDesde | date: 'longDate' }}</p>

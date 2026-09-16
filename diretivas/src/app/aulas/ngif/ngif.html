@@ -1,0 +1,31 @@
+<h5>&#64;if / &#64;else</h5>
+
+@if (cursos().length > 0) {
+  <div>Lista de cursos aqui.</div>
+} @else {
+  <div>Não existem cursos para serem listados.</div>
+}
+
+@if (mostrarCursos()) {
+  <div>Lista de cursos aqui.</div>
+} @else {
+  <div>Não existem cursos para serem listados.</div>
+}
+
+<br />
+<button (click)="onMostrarCursos()">Mostrar ou esconder cursos</button>
+
+<h5>[hidden] como alternativa</h5>
+<div [hidden]="!mostrarCursos()">Lista de cursos aqui.</div>
+<div [hidden]="mostrarCursos()">Não existem cursos para serem listados.</div>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  No curso original (Angular 10), <code>*ngIf</code> não tinha um "else" nativo —
+  era preciso usar dois <code>*ngIf</code> com condições opostas, ou um
+  <code>&lt;ng-template #elseBloco&gt;</code> referenciado via
+  <code>*ngIf="cond; else elseBloco"</code>. A partir do Angular 17, o bloco
+  <code>&#64;if / &#64;else</code> substitui os dois casos com uma sintaxe única,
+  sem diretiva estrutural e sem <code>&lt;ng-template&gt;</code> explícito. O estado
+  também virou <code>signal()</code> em vez de propriedade simples.
+</p>

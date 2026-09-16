@@ -1,0 +1,35 @@
+<h5>Estilo com property binding (style binding)</h5>
+<button
+  [style.backgroundColor]="ativo() ? 'blue' : 'gray'"
+  [style.color]="ativo() ? 'white' : 'black'"
+  [style.fontWeight]="ativo() ? 'bold' : 'normal'"
+  [style.fontSize.px]="tamanhoFonte"
+  (click)="mudarAtivo()"
+>
+  Mudar atributo 'ativo'
+</button>
+<br />
+<input type="text" [(ngModel)]="tamanhoFonte" />
+
+<h5>Estilo com diretiva [ngStyle]</h5>
+<button
+  [ngStyle]="{
+    backgroundColor: ativo() ? 'blue' : 'gray',
+    color: ativo() ? 'white' : 'black',
+    fontWeight: ativo() ? 'bold' : 'normal',
+    fontSize: tamanhoFonte + 'px'
+  }"
+  (click)="mudarAtivo()"
+>
+  Mudar atributo 'ativo'
+</button>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  <code>[style.x]</code> e <code>[ngStyle]</code> não mudaram de sintaxe. A
+  diferença para Angular 20 é o componente ser <code>standalone</code> e precisar
+  importar o <code>FormsModule</code> diretamente no array <code>imports</code> do
+  componente (antes vinha de um <code>NgModule</code> compartilhado). Note também o
+  binding com unidade <code>[style.fontSize.px]</code>, mais direto do que
+  concatenar <code>+ 'px'</code> manualmente.
+</p>

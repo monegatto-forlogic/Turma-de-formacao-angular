@@ -1,0 +1,23 @@
+<h6>Exercício: categoria → subcategoria (solução)</h6>
+
+<form [formGroup]="formulario">
+  <div class="campo">
+    <label for="categoria">Categoria</label>
+    <select id="categoria" formControlName="categoria">
+      <option [ngValue]="null">Selecione</option>
+      @for (categoria of categorias; track categoria.id) {
+        <option [ngValue]="categoria.id">{{ categoria.nome }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="campo">
+    <label for="subcategoria">Subcategoria</label>
+    <select id="subcategoria" formControlName="subcategoria">
+      <option [ngValue]="null">Selecione uma categoria primeiro</option>
+      @for (subcategoria of subcategorias(); track subcategoria.nome) {
+        <option [value]="subcategoria.nome">{{ subcategoria.nome }}</option>
+      }
+    </select>
+  </div>
+</form>

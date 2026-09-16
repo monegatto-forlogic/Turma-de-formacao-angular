@@ -1,0 +1,22 @@
+<div class="enunciado">
+  <h6>Exercício: selecione ao menos 2 áreas de interesse</h6>
+  <ol>
+    <li>Em <code>form-array-checkboxes.ts</code>, construa o <code>FormArray</code> de <code>interesses</code> com um <code>FormControl&lt;boolean&gt;</code> por item.</li>
+    <li>Aplique <code>FormValidations.requiredMinCheckbox(2)</code> como validador do array.</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/form-array-checkboxes.ts</code>.</p>
+</div>
+
+<form [formGroup]="formulario">
+  <div formArrayName="interesses">
+    @for (controle of interessesArray.controls; track $index) {
+      <label class="opcao">
+        <input type="checkbox" [formControlName]="$index" />
+        {{ interesses[$index] }}
+      </label>
+    } @empty {
+      <p><em>Nenhum checkbox ainda — implemente o FormArray acima.</em></p>
+    }
+  </div>
+  <app-error-msg [control]="interessesArray" label="Áreas de interesse" />
+</form>

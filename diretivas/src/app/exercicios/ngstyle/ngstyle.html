@@ -1,0 +1,16 @@
+<div class="enunciado">
+  <h6>Exercício: alerta colorido com [ngStyle]</h6>
+  <ol>
+    <li>Importe <code>NgStyle</code> de <code>&#64;angular/common</code> no componente.</li>
+    <li>Crie um <code>&lt;div&gt;</code> com <code>[ngStyle]</code> aplicando <code>backgroundColor</code> (usando <code>cores[severidade()]</code>), <code>color: white</code>, <code>padding</code> e <code>borderRadius</code>.</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/ngstyle.ts</code>.</p>
+</div>
+
+<p>Severidade atual: {{ severidade() }}</p>
+
+<!-- TODO: crie a div colorida com [ngStyle] aqui -->
+
+<button (click)="mudar('info')">info</button>
+<button (click)="mudar('aviso')">aviso</button>
+<button (click)="mudar('erro')">erro</button>

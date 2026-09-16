@@ -1,0 +1,13 @@
+<h6>Exercício: selecione ao menos 2 áreas de interesse (solução)</h6>
+
+<form [formGroup]="formulario">
+  <div formArrayName="interesses">
+    @for (controle of interessesArray.controls; track $index) {
+      <label class="opcao">
+        <input type="checkbox" [formControlName]="$index" />
+        {{ interesses[$index] }}
+      </label>
+    }
+  </div>
+  <app-error-msg [control]="interessesArray" label="Áreas de interesse" />
+</form>

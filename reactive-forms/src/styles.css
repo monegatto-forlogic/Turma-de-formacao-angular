@@ -1,0 +1,83 @@
+/* You can add global styles to this file, and also import other style files */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+section.aula,
+section.exercicio {
+  margin-bottom: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+section.aula {
+  border-left: 4px solid #1976d2;
+}
+
+section.exercicio {
+  border-left: 4px solid #43a047;
+  background: #fafafa;
+}
+
+section.aula h3,
+section.exercicio h3 {
+  margin-top: 0;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: #666;
+}
+
+code {
+  background: #f0f0f0;
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+}
+
+label {
+  font-size: 0.85rem;
+}
+
+input,
+select,
+textarea {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.enunciado {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px dashed #f57c00;
+  border-radius: 6px;
+  background: #fff8e1;
+}
+
+.enunciado h6 {
+  margin: 0 0 0.4rem;
+  color: #e65100;
+}
+
+.enunciado ol {
+  margin: 0 0 0.4rem;
+  padding-left: 1.2rem;
+}
+
+.dica-solucao {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #888;
+}

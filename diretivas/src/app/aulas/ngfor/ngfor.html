@@ -1,0 +1,19 @@
+<h5>&#64;for</h5>
+
+<ul>
+  @for (curso of cursos(); track curso; let i = $index) {
+    <li>{{ i + 1 }} - {{ curso }}</li>
+  } @empty {
+    <li>Não há cursos cadastrados.</li>
+  }
+</ul>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  O <code>*ngFor</code> foi substituído pelo bloco <code>&#64;for</code>, que exige
+  uma expressão <code>track</code> (aqui, o próprio valor do curso) para o Angular
+  identificar cada item entre re-renderizações — no curso original isso era
+  opcional (via <code>trackBy</code>) e, na prática, quase nunca era usado. O
+  <code>&#64;empty</code> também é novo: mostra um bloco alternativo quando a lista
+  está vazia, sem precisar de um <code>*ngIf</code> ao lado para cobrir esse caso.
+</p>

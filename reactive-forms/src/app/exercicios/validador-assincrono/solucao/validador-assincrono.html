@@ -1,0 +1,9 @@
+<h6>Exercício: email precisa já estar cadastrado (solução)</h6>
+
+<form [formGroup]="formulario">
+  <div class="campo">
+    <label for="emailRecuperacao">Email para recuperação de senha</label>
+    <input id="emailRecuperacao" type="email" formControlName="emailRecuperacao" placeholder="loiane@email.com" />
+    <app-error-msg [control]="formulario.controls.emailRecuperacao" label="Email" />
+  </div>
+</form>

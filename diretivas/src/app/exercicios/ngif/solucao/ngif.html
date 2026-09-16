@@ -1,0 +1,17 @@
+<h6>Exercício: disponibilidade do produto (solução)</h6>
+
+<p>{{ produto().nome }}</p>
+
+@if (produto().estoque > 0) {
+  <p>Em estoque: {{ produto().estoque }} unidade(s).</p>
+} @else {
+  <p>Produto esgotado.</p>
+}
+
+<button (click)="toggleDetalhes()">
+  {{ mostrarDetalhes() ? 'Ocultar' : 'Mostrar' }} detalhes
+</button>
+
+@if (mostrarDetalhes()) {
+  <p>Detalhes: produto sujeito à disponibilidade do fornecedor.</p>
+}

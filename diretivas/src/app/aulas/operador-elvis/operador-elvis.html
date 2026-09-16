@@ -1,0 +1,10 @@
+<p>Descrição: {{ tarefa.desc }}</p>
+<p>Responsável: {{ tarefa.responsavel?.usuario?.nome ?? 'Sem responsável' }}</p>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  O operador elvis (<code>?.</code>) não mudou — continua igual ao curso original.
+  A adaptação aqui foi tipar a <code>tarefa</code> com uma interface (em vez de
+  <code>any</code>) e usar o operador de coalescência nula (<code>??</code>) do
+  próprio TypeScript para exibir um texto padrão quando não houver responsável.
+</p>

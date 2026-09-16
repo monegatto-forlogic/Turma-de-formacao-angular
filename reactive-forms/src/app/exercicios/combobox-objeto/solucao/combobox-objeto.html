@@ -1,0 +1,19 @@
+<h6>Exercício: seletor de país + termo de uso (solução)</h6>
+
+<form [formGroup]="formulario">
+  <div class="campo">
+    <label for="pais">País</label>
+    <select id="pais" formControlName="pais" [compareWith]="compararPaises">
+      @for (pais of paises; track pais.sigla) {
+        <option [ngValue]="pais">{{ pais.nome }}</option>
+      }
+    </select>
+  </div>
+
+  <label class="opcao">
+    <input type="checkbox" formControlName="aceite" />
+    Aceito os termos de uso
+  </label>
+</form>
+
+<p>Formulário válido: {{ formulario.valid }}</p>

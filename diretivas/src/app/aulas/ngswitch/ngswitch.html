@@ -1,0 +1,28 @@
+<nav class="abas">
+  <a [class.ativa]="aba() === 'home'" (click)="selecionar('home')">Home</a>
+  <a [class.ativa]="aba() === 'mapa'" (click)="selecionar('mapa')">Mapa</a>
+  <a [class.ativa]="aba() === 'lista'" (click)="selecionar('lista')">Lista</a>
+</nav>
+
+<div class="container">
+  @switch (aba()) {
+    @case ('mapa') {
+      <p>Modo Mapa ativado</p>
+    }
+    @case ('lista') {
+      <p>Modo Lista ativado</p>
+    }
+    @default {
+      <p>Home</p>
+    }
+  }
+</div>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  <code>[ngSwitch]</code> + <code>*ngSwitchCase</code>/<code>*ngSwitchDefault</code>
+  viram o bloco <code>&#64;switch</code>/<code>&#64;case</code>/<code>&#64;default</code> —
+  mesma ideia, sem diretiva estrutural e sem precisar do
+  <code>&lt;ng-template&gt;</code> que o curso original usava para mostrar a versão
+  "sem asterisco".
+</p>

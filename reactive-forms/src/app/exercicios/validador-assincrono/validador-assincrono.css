@@ -1,0 +1,11 @@
+.campo {
+  display: flex;
+  flex-direction: column;
+  max-width: 320px;
+  margin-bottom: 0.6rem;
+}
+
+.dica {
+  font-size: 0.85rem;
+  color: #666;
+}

@@ -1,0 +1,17 @@
+<h6>Exercício: alerta colorido com [ngStyle] (solução)</h6>
+
+<div
+  [ngStyle]="{
+    backgroundColor: cores[severidade()],
+    color: 'white',
+    padding: '0.5rem 1rem',
+    borderRadius: '4px'
+  }"
+>
+  Alerta de {{ severidade() }}
+</div>
+
+<br />
+<button (click)="mudar('info')">info</button>
+<button (click)="mudar('aviso')">aviso</button>
+<button (click)="mudar('erro')">erro</button>

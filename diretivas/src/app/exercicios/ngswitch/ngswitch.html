@@ -1,0 +1,12 @@
+<div class="enunciado">
+  <h6>Exercício: status do pedido</h6>
+  <ol>
+    <li>Use <code>&#64;switch (status())</code> com <code>&#64;case</code> para <code>'pendente'</code>, <code>'enviado'</code> e <code>'entregue'</code>.</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/ngswitch.ts</code>.</p>
+</div>
+
+<!-- TODO: substitua por um bloco @switch/@case -->
+<p>Status atual: {{ status() }}</p>
+
+<button (click)="avancar()">Avançar status</button>

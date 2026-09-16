@@ -1,0 +1,39 @@
+<h5>Pipe puro vs. pipe impuro</h5>
+<input [(ngModel)]="filtro" placeholder="Filtrar cursos" />
+<br />
+<button (click)="forcarNovoCiclo()">
+  Forçar novo ciclo de detecção de mudanças ({{ ciclos }})
+</button>
+
+<h6>filtroArray (puro)</h6>
+<ul>
+  @for (curso of cursos() | filtroArray: filtro; track curso) {
+    <li>{{ curso }}</li>
+  }
+</ul>
+
+<h6>filtroArrayImpuro (pure: false)</h6>
+<ul>
+  @for (curso of cursos() | filtroArrayImpuro: filtro; track curso) {
+    <li>{{ curso }}</li>
+  }
+</ul>
+
+<h6>Alternativa "correta": método no componente em vez de pipe impuro</h6>
+<ul>
+  @for (curso of obterCursosFiltrados(); track curso) {
+    <li>{{ curso }}</li>
+  }
+</ul>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  Clique em "Forçar novo ciclo" sem mexer no filtro: o pipe <code>filtroArray</code>
+  (puro) não reexecuta sua lógica porque os argumentos (<code>cursos()</code> e
+  <code>filtro</code>) não mudaram de valor — o Angular reaproveita o resultado
+  anterior. Já <code>filtroArrayImpuro</code> (<code>pure: false</code>) e o método
+  <code>obterCursosFiltrados()</code> chamado direto no template reexecutam a cada
+  ciclo, tenha algo mudado ou não — por isso ambos são desencorajados em listas
+  grandes. Essa distinção é idêntica à do curso original; a única adaptação foi
+  trocar <code>*ngFor</code> por <code>&#64;for</code> e tornar os pipes standalone.
+</p>

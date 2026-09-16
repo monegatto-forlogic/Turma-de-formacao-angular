@@ -1,0 +1,22 @@
+<div class="enunciado">
+  <h6>Exercício: confirmação de senha</h6>
+  <ol>
+    <li>Abra o topo do arquivo <code>validador-customizado.ts</code> e implemente a função <code>senhasIguais</code>.</li>
+    <li>Ela deve comparar o valor do campo com o de "senha" e retornar um erro <code>senhasDiferentes</code> quando forem diferentes.</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/validador-customizado.ts</code>.</p>
+</div>
+
+<form [formGroup]="formulario">
+  <div class="campo">
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" formControlName="senha" />
+    <app-error-msg [control]="formulario.controls.senha" label="Senha" />
+  </div>
+
+  <div class="campo">
+    <label for="confirmarSenha">Confirmar senha</label>
+    <input id="confirmarSenha" type="password" formControlName="confirmarSenha" />
+    <app-error-msg [control]="formulario.controls.confirmarSenha" label="Confirmar senha" />
+  </div>
+</form>

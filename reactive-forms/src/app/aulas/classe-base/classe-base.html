@@ -1,0 +1,33 @@
+<form [formGroup]="formulario" (ngSubmit)="aoSubmeter()">
+  <div class="campo">
+    <label for="nome">Nome</label>
+    <input id="nome" type="text" formControlName="nome" />
+    <app-error-msg [control]="formulario.get('nome')!" label="Nome" />
+  </div>
+
+  <div class="campo">
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" />
+    <app-error-msg [control]="formulario.get('email')!" label="Email" />
+  </div>
+
+  <button type="submit">Salvar</button>
+  <button type="button" (click)="resetar()">Cancelar</button>
+</form>
+
+@if (resultado) {
+  <pre>{{ resultado }}</pre>
+}
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  <code>BaseForm</code> é a versão modernizada do <code>BaseFormComponent</code>
+  do curso original: continua sendo uma classe abstrata anotada com
+  <code>&#64;Directive()</code> (permite herança com injeção de dependência no
+  Angular), com <code>aoSubmeter()</code>/<code>resetar()</code>/marcação
+  recursiva de todos os campos como "touched" quando o form é inválido. O
+  trade-off, mantido de propósito aqui: como a propriedade abstrata é
+  <code>formulario: FormGroup</code> (genérico), perdemos a inferência de tipos
+  forte das aulas anteriores — por isso as demais aulas deste módulo preferem
+  compor o formulário direto no componente em vez de herdar de uma base.
+</p>

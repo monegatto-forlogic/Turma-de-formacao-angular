@@ -1,0 +1,22 @@
+<form [formGroup]="formulario" (ngSubmit)="aoSubmeter()">
+  <div formArrayName="frameworks">
+    @for (controle of frameworksArray.controls; track $index) {
+      <label class="opcao">
+        <input type="checkbox" [formControlName]="$index" />
+        {{ frameworks[$index] }}
+      </label>
+    }
+  </div>
+  <app-error-msg [control]="frameworksArray" label="Frameworks" />
+
+  <button type="submit">Validar seleção</button>
+</form>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  <code>FormArray</code> continua funcionando igual — a diferença é a tipagem:
+  <code>formBuilder.array(controles, validador)</code> agora infere
+  <code>FormArray&lt;FormControl&lt;boolean&gt;&gt;</code> a partir dos controles
+  passados, e o template usa <code>&#64;for</code> no lugar de
+  <code>*ngFor="let item of getFrameworksControls(); let i = index"</code>.
+</p>

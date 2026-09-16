@@ -1,0 +1,17 @@
+<h5>async pipe com Promise</h5>
+<p>Curso carregado: {{ (cursoPromise | async) ?? 'carregando…' }}</p>
+
+<h5>async pipe com Observable</h5>
+<p>Segundos desde que a página abriu: {{ segundos$ | async }}</p>
+
+<h5>Adaptação Angular 20 (bônus): toSignal() no lugar do async pipe</h5>
+<p>Segundos (via signal, sem pipe no template): {{ segundosSignal() }}</p>
+<p>
+  O <code>async</code> pipe continua funcionando exatamente como no curso
+  original — ele se inscreve no Observable/Promise e cancela a inscrição
+  automaticamente quando o componente é destruído. A alternativa moderna é
+  <code>toSignal()</code> (de <code>&#64;angular/core/rxjs-interop</code>), que
+  converte o Observable em um <code>signal()</code> uma única vez no campo da
+  classe — sem precisar do pipe no template, e compondo naturalmente com outros
+  sinais do componente (por exemplo, dentro de um <code>computed()</code>).
+</p>

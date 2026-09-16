@@ -1,0 +1,20 @@
+.campo {
+  display: flex;
+  flex-direction: column;
+  max-width: 320px;
+  margin-bottom: 0.6rem;
+}
+
+.status {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.status.ok {
+  color: #2e7d32;
+}
+
+.dica {
+  font-size: 0.85rem;
+  color: #666;
+}

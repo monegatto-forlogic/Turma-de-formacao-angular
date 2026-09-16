@@ -1,0 +1,21 @@
+<h5>Pipes encadeados</h5>
+<p>Original: {{ livro.titulo }}</p>
+<p>Encadeado: {{ livro.titulo | uppercase | lowercase | titlecase }}</p>
+
+<h5>Pipes com parâmetros (locale pt-BR)</h5>
+<p>Preço: {{ livro.preco | currency: 'BRL' }}</p>
+<p>Preço (2 casas decimais): {{ livro.preco | number: '1.2-2' }}</p>
+<p>Publicado em: {{ livro.publicadoEm | date: "dd 'de' MMMM 'de' yyyy" }}</p>
+
+<h5>json (debug)</h5>
+<pre>{{ livro | json }}</pre>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  Os pipes embutidos (<code>uppercase</code>, <code>currency</code>,
+  <code>date</code>, <code>json</code> etc.) não mudaram de sintaxe desde o curso
+  original. A diferença é que cada um agora é uma classe standalone
+  (<code>UpperCasePipe</code>, <code>CurrencyPipe</code>...) importada
+  explicitamente no array <code>imports</code> do componente, em vez de vir
+  "de graça" com o <code>CommonModule</code> de um <code>NgModule</code>.
+</p>

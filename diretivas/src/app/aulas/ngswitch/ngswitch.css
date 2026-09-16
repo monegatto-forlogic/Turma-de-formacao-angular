@@ -1,0 +1,15 @@
+.abas {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.abas a {
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.abas a.ativa {
+  background: #1976d2;
+  color: white;
+}

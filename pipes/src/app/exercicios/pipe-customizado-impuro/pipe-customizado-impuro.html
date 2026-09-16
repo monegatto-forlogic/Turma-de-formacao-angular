@@ -1,0 +1,10 @@
+<div class="enunciado">
+  <h6>Exercício: pipe impuro que se autodescreve</h6>
+  <ol>
+    <li>Abra <code>contador-chamadas-pipe.ts</code>, implemente o contador e marque o pipe como <code>pure: false</code>.</li>
+    <li>Clique no botão e observe o número entre parênteses subir mesmo sem o valor de entrada mudar.</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/contador-chamadas-pipe.ts</code>.</p>
+</div>
+<p>{{ 'Angular 20' | contadorChamadas }}</p>
+<button (click)="incrementar()">Forçar novo ciclo ({{ contador() }})</button>

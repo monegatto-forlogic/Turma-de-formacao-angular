@@ -1,0 +1,14 @@
+<div class="campo">
+  <label [attr.for]="id">{{ label }}</label>
+  <input
+    [type]="type"
+    [id]="id"
+    [disabled]="desabilitado"
+    [value]="valor"
+    (input)="aoDigitar($any($event.target).value)"
+    (blur)="onTouched()"
+  />
+  @if (control) {
+    <app-error-msg [control]="control" [label]="label" />
+  }
+</div>

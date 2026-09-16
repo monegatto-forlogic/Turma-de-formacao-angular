@@ -1,0 +1,17 @@
+<h5>Class binding: [class.x]</h5>
+<button class="favorito" [class.ativo]="meuFavorito()" (click)="onClick()">
+  {{ meuFavorito() ? '★' : '☆' }} favorito
+</button>
+
+<h5>Diretiva [ngClass]</h5>
+<button class="favorito" [ngClass]="{ ativo: meuFavorito() }" (click)="onClick()">
+  {{ meuFavorito() ? '★' : '☆' }} favorito
+</button>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  <code>[class.x]</code> e <code>[ngClass]</code> continuam exatamente iguais ao
+  curso original — nenhuma das duas é uma diretiva estrutural, então não foram
+  afetadas pela chegada do <code>&#64;if/&#64;for/&#64;switch</code>. A única
+  mudança aqui é o estado do componente virar um <code>signal()</code>.
+</p>

@@ -1,0 +1,10 @@
+<h6>Exercício: reaproveite o app-input-field (solução)</h6>
+
+<form [formGroup]="formulario">
+  <app-input-field
+    id="nomeCompleto"
+    label="Nome completo"
+    formControlName="nomeCompleto"
+    [control]="formulario.controls.nomeCompleto"
+  />
+</form>

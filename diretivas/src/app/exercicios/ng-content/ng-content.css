@@ -1,0 +1,22 @@
+.card {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.card-cabecalho {
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.card-corpo {
+  padding: 0.5rem 1rem;
+}
+
+.card-rodape {
+  padding: 0.5rem 1rem;
+  border-top: 1px solid #eee;
+  font-size: 0.85rem;
+  color: #666;
+}

@@ -1,0 +1,13 @@
+<div class="enunciado">
+  <h6>Exercício: reaproveite o app-input-field</h6>
+  <ol>
+    <li>Conecte <code>&lt;app-input-field&gt;</code> ao <code>FormControl</code> <code>nomeCompleto</code> usando <code>formControlName</code>.</li>
+    <li>Passe também <code>[control]="formulario.controls.nomeCompleto"</code> para que as mensagens de erro apareçam.</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/cva-customizado.ts</code>.</p>
+</div>
+
+<form [formGroup]="formulario">
+  <!-- TODO: adicione formControlName="nomeCompleto" e [control]="formulario.controls.nomeCompleto" -->
+  <app-input-field id="nomeCompleto" label="Nome completo" />
+</form>

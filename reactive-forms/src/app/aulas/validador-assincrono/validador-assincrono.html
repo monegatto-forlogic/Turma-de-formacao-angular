@@ -1,0 +1,28 @@
+<form [formGroup]="formulario">
+  <div class="campo">
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" placeholder="loiane@email.com" />
+    @if (formulario.controls.email.status === 'PENDING') {
+      <span class="status">Validando email...</span>
+    }
+    @if (formulario.controls.email.status === 'VALID') {
+      <span class="status ok">Email disponível!</span>
+    }
+    <app-error-msg [control]="formulario.controls.email" label="Email" />
+  </div>
+</form>
+
+<p class="dica">
+  Dica: tente <code>loiane&#64;email.com</code> (já cadastrado, veja
+  <code>public/dados/emails-cadastrados.json</code>) para ver o validador
+  assíncrono rejeitar o email.
+</p>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  Validadores assíncronos continuam sendo o terceiro argumento de
+  <code>FormBuilder</code>/<code>FormControl</code>, retornando um
+  <code>Observable&lt;ValidationErrors | null&gt;</code> — sem mudança de API desde
+  o curso original. A adaptação foi trocar a injeção do
+  <code>VerificaEmail</code> por <code>inject()</code> e tipar o retorno.
+</p>

@@ -1,0 +1,39 @@
+<form [formGroup]="formulario">
+  <div class="campo">
+    <label for="cep">CEP</label>
+    <input id="cep" type="text" formControlName="cep" placeholder="01310930" />
+    <app-error-msg [control]="formulario.controls.cep" label="CEP" />
+  </div>
+
+  <div class="campo">
+    <label for="rua">Rua</label>
+    <input id="rua" type="text" formControlName="rua" />
+  </div>
+
+  <div class="campo">
+    <label for="bairro">Bairro</label>
+    <input id="bairro" type="text" formControlName="bairro" />
+  </div>
+
+  <div class="campo">
+    <label for="cidade">Cidade</label>
+    <input id="cidade" type="text" formControlName="cidade" />
+  </div>
+
+  <div class="campo">
+    <label for="estado">Estado</label>
+    <input id="estado" type="text" formControlName="estado" />
+  </div>
+</form>
+
+<p class="dica">Dica: digite um CEP válido (8 dígitos) como <code>01310930</code> para ver o preenchimento automático via ViaCEP.</p>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  A ideia é a mesma do curso original: observar <code>statusChanges</code> do
+  campo CEP e, quando o validador síncrono aprova o formato, chamar a API real do
+  ViaCEP com <code>switchMap</code> e usar <code>patchValue</code> para preencher
+  o restante do formulário. As adaptações foram tipar o retorno do serviço
+  (<code>EnderecoViaCep</code>) e trocar <code>rxjs/operators</code> importado por
+  caminho relativo por <code>from 'rxjs'</code>.
+</p>

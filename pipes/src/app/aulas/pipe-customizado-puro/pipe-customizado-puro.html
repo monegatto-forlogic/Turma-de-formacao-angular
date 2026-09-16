@@ -1,0 +1,20 @@
+<h5>Pipe puro customizado: camelCase</h5>
+<p>Original: {{ titulo }}</p>
+<p>Com camelCase: {{ titulo | camelCase }}</p>
+
+<h5>Pipe puro customizado: filtroArray</h5>
+<input [(ngModel)]="filtro" placeholder="Filtrar cursos" />
+<ul>
+  @for (curso of cursos() | filtroArray: filtro; track curso) {
+    <li>{{ curso }}</li>
+  }
+</ul>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  A sintaxe de um pipe customizado (<code>@Pipe</code> + <code>PipeTransform</code>)
+  não mudou. A adaptação é o pipe virar <code>standalone</code> por padrão (sem
+  <code>NgModule</code> declarando-o) e precisar ser importado no array
+  <code>imports</code> de cada componente que o usa — exatamente como qualquer
+  outro pipe do próprio Angular.
+</p>

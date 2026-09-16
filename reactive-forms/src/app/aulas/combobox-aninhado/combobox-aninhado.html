@@ -1,0 +1,30 @@
+<form [formGroup]="formulario">
+  <div class="campo">
+    <label for="estado">Estado</label>
+    <select id="estado" formControlName="estado">
+      <option [ngValue]="null">Selecione</option>
+      @for (estado of estados(); track estado.id) {
+        <option [value]="estado.sigla">{{ estado.nome }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="campo">
+    <label for="cidade">Cidade</label>
+    <select id="cidade" formControlName="cidade">
+      <option [ngValue]="null">Selecione um estado primeiro</option>
+      @for (cidade of cidades(); track cidade.id) {
+        <option [value]="cidade.nome">{{ cidade.nome }}</option>
+      }
+    </select>
+  </div>
+</form>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  A cascata estado → cidade continua reagindo a
+  <code>valueChanges.pipe(switchMap(...))</code>, exatamente como no curso
+  original. A lista de estados/cidades agora fica em <code>signal()</code> em vez
+  de propriedade simples — o template lê <code>estados()</code>/
+  <code>cidades()</code> nos blocos <code>&#64;for</code>.
+</p>
