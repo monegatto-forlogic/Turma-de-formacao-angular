@@ -1,0 +1,54 @@
+<p>
+  <strong>Abra o console do navegador (F12).</strong> Emita alguns valores, clique em
+  <em>Mostrar / Destruir componentes</em> e emita de novo: o componente
+  <strong>sem unsubscribe</strong> continua logando mesmo destruído. Se você mostrar e destruir
+  várias vezes, cada instância "morta" continua inscrita — os logs se multiplicam.
+</p>
+
+<div class="acoes">
+  <input #valor type="text" placeholder="Valor" aria-label="Valor a emitir" (keydown.enter)="emitirValor(valor.value)" />
+  <button type="button" class="primario" (click)="emitirValor(valor.value)">Emitir valor</button>
+  <button type="button" class="perigo" (click)="alternarComponentes()">Mostrar / Destruir componentes</button>
+</div>
+
+@if (mostrarComponentes()) {
+  <div class="grade">
+    <app-poc />
+    <app-poc-unsub />
+    <app-poc-async />
+    <app-poc-take-until />
+    <app-poc-take />
+    <app-poc-take-until-destroyed />
+    <app-poc-to-signal />
+  </div>
+} @else {
+  <p class="carregando">Componentes destruídos. Emita um valor e observe o console.</p>
+}
+
+<h5>Adaptação Angular 20</h5>
+<ul>
+  <li>
+    As cinco técnicas do curso original continuam válidas e foram mantidas: sem unsubscribe (o
+    vazamento), <code>Subscription.unsubscribe()</code> no <code>ngOnDestroy</code>, <code>async</code>
+    pipe, <code>takeUntil(Subject)</code> e <code>take(1)</code>. A única correção foi tipar o Subject:
+    <code>new Subject&lt;void&gt;()</code> (no RxJS 7, <code>next()</code> sem argumento exige isso).
+  </li>
+  <li>
+    <strong>Novas no Angular 16+</strong>: <code>takeUntilDestroyed()</code> (de
+    <code>&#64;angular/core/rxjs-interop</code>) substitui o padrão <code>takeUntil</code> +
+    <code>Subject</code> + <code>ngOnDestroy</code> numa linha só; <code>toSignal()</code> faz o papel do
+    <code>async</code> pipe na classe, devolvendo um <code>signal</code>. Ambos usam o
+    <code>DestroyRef</code> do componente — que também substitui o <code>ngOnDestroy</code> via
+    <code>inject(DestroyRef).onDestroy(...)</code>.
+  </li>
+  <li>
+    Lembrete: requisições do <code>HttpClient</code> completam sozinhas após a resposta, então não
+    vazam como este <code>Subject</code> (que nunca completa). Ainda assim, <code>takeUntilDestroyed()</code>
+    é útil para cancelar uma requisição em andamento quando a página é fechada.
+  </li>
+  <li>
+    Os templates inline dos componentes do POC viraram arquivos <code>.html</code>, e
+    <code>&#64;Input()</code> virou <code>input()</code>/<code>input.required()</code> no
+    <code>PocBase</code>.
+  </li>
+</ul>

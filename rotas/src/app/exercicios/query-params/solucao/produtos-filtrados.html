@@ -1,0 +1,18 @@
+<h4>Produtos (solução)</h4>
+
+<p>
+  <button type="button" (click)="filtrar(null)" [class.ativo]="!categoria()">Todas</button>
+  @for (item of categorias; track item.valor) {
+    <button type="button" (click)="filtrar(item.valor)" [class.ativo]="categoria() === item.valor">
+      {{ item.rotulo }}
+    </button>
+  }
+</p>
+
+<ul>
+  @for (produto of produtosVisiveis(); track produto.nome) {
+    <li>{{ produto.nome }}</li>
+  } @empty {
+    <li>Nenhum produto na categoria "{{ categoria() }}".</li>
+  }
+</ul>

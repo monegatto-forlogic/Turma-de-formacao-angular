@@ -1,0 +1,53 @@
+<h6>Exercício: remover alunos (DELETE) (solução)</h6>
+
+<form [formGroup]="formulario" (ngSubmit)="criar()">
+  @let nome = formulario.controls.nome;
+  @let email = formulario.controls.email;
+
+  <div class="campo">
+    <label for="ex-sol-nome-aluno">Nome</label>
+    <input id="ex-sol-nome-aluno" type="text" formControlName="nome" />
+    @if (nome.invalid && (nome.touched || enviado())) {
+      <span class="erro-campo">Informe um nome com pelo menos 3 caracteres.</span>
+    }
+  </div>
+
+  <div class="campo">
+    <label for="ex-sol-email-aluno">E-mail</label>
+    <input id="ex-sol-email-aluno" type="email" formControlName="email" />
+    @if (email.invalid && (email.touched || enviado())) {
+      <span class="erro-campo">Informe um e-mail válido.</span>
+    }
+  </div>
+
+  <div class="acoes">
+    <button type="submit" class="primario">Cadastrar</button>
+  </div>
+</form>
+
+<table class="tabela">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Nome</th>
+      <th>E-mail</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (aluno of alunos(); track aluno.id) {
+      <tr>
+        <td>{{ aluno.id }}</td>
+        <td>{{ aluno.nome }}</td>
+        <td>{{ aluno.email }}</td>
+        <td class="acoes-linha">
+          <button type="button" class="perigo" (click)="remover(aluno)">Remover</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="4">Nenhum aluno na lista.</td>
+      </tr>
+    }
+  </tbody>
+</table>

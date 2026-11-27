@@ -1,0 +1,51 @@
+<section class="aula">
+  <h3>Aula</h3>
+
+  <p>
+    A lista de cursos gera links para <code>cursos/:id</code>. O componente de
+    detalhe recebe o <code>id</code> da URL, busca o curso no
+    <code>CursosService</code> e, se ele não existir, navega por código para
+    <code>cursos/nao-encontrado</code>.
+  </p>
+
+  <nav class="links-rota">
+    <a routerLink="cursos" routerLinkActive="ativo">Cursos</a>
+  </nav>
+
+  <div class="saida-rota">
+    <router-outlet />
+  </div>
+
+  <h5>Adaptação Angular 20</h5>
+  <ul>
+    <li>
+      O original lia o parâmetro com <code>this.route.params.subscribe(...)</code>
+      no <code>ngOnInit</code>, guardava a <code>Subscription</code> e fazia
+      <code>unsubscribe()</code> no <code>ngOnDestroy</code>. Agora, com
+      <code>provideRouter(routes, withComponentInputBinding())</code>, basta
+      declarar <code>id = input&lt;string&gt;()</code>: o Router preenche o input
+      com o parâmetro da URL e o atualiza quando o <code>:id</code> muda (mesmo
+      reaproveitando o componente). Sem inscrição manual.
+    </li>
+    <li>
+      Quem prefere não depender de <code>withComponentInputBinding()</code> pode
+      converter o Observable do <code>ActivatedRoute</code> em signal:
+      <code>toSignal(inject(ActivatedRoute).paramMap.pipe(map((p) =&gt; p.get('id'))))</code>
+      — o <code>CursoDetalhe</code> mostra as duas formas lado a lado.
+    </li>
+    <li>
+      A navegação para "não encontrado" (<code>router.navigate</code>) agora roda
+      num <code>effect()</code>, que reage sempre que o <code>computed()</code> do
+      curso muda. Usamos navegação <strong>relativa</strong>
+      (<code>relativeTo: this.route</code>), porque esta aula vive dentro de
+      <code>/parametros-rota/aula</code>; o original usava o caminho absoluto
+      <code>/cursos/naoEncontrado</code>.
+    </li>
+    <li>
+      No original, <code>CursosModule</code> + <code>RouterModule.forChild()</code>
+      registravam estas rotas; aqui é só um array <code>Routes</code> exportado de
+      <code>parametros-rota.routes.ts</code> e usado como <code>children</code>.
+      <code>*ngFor</code> virou <code>&#64;for</code>.
+    </li>
+  </ul>
+</section>

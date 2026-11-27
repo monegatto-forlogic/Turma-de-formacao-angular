@@ -1,0 +1,64 @@
+<div class="acoes">
+  <strong>Cursos</strong>
+  <button type="button" (click)="atualizar()">Atualizar</button>
+</div>
+
+@if (cursos$ | async; as cursos) {
+  <table class="tabela">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Curso</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (curso of cursos; track curso.id) {
+        <tr>
+          <td>{{ curso.id }}</td>
+          <td>{{ curso.nome }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="2">Nenhum curso cadastrado.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else if (erro()) {
+  <p class="mensagem-erro">
+    Não foi possível carregar os cursos. O backend fake está rodando (<code>npm run api</code>)?
+  </p>
+} @else {
+  <p class="carregando">Carregando cursos…</p>
+}
+
+<p>
+  Para ver o tratamento de erro, pare o backend fake (<kbd>Ctrl+C</kbd> no terminal do
+  <code>npm run api</code>) e clique em <strong>Atualizar</strong>.
+</p>
+
+<h5>Adaptação Angular 20</h5>
+<ul>
+  <li>
+    <code>HttpClientModule</code> no <code>AppModule</code> virou <code>provideHttpClient()</code> em
+    <code>app.config.ts</code>; o serviço recebe o <code>HttpClient</code> com <code>inject()</code>.
+  </li>
+  <li>
+    A URL deixou de vir de <code>environment.API</code>: o serviço chama <code>/api/cursos</code> e o
+    proxy do dev server (<code>proxy.conf.json</code>) encaminha para o json-server na porta 3000.
+  </li>
+  <li>
+    <code>*ngIf="(cursos$ | async) as cursos; else loading"</code> + <code>&lt;ng-template #loading&gt;</code>
+    virou <code>&#64;if (cursos$ | async; as cursos) &#123; … &#125; &#64;else if (erro()) &#123; … &#125; &#64;else &#123; … &#125;</code>
+    — o estado de erro, que no original ficou comentado (<code>error$ = new Subject()</code>), agora é um
+    <code>signal</code>.
+  </li>
+  <li>
+    O <code>AlertModalService</code> (modal do ngx-bootstrap) foi substituído por um serviço
+    <code>Alertas</code> com um <code>signal</code> do alerta atual, exibido por <code>&lt;app-alerta /&gt;</code>.
+  </li>
+  <li>
+    <code>empty()</code> (deprecado no RxJS 7) virou a constante <code>EMPTY</code>, e o erro é tipado como
+    <code>unknown</code> no <code>catchError</code>.
+  </li>
+</ul>

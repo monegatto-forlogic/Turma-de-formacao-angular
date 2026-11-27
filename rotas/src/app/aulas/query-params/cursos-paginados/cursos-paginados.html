@@ -1,0 +1,23 @@
+<h4>Lista de cursos</h4>
+
+<p>Página {{ pagina() }} de {{ totalPaginas }} — ordem: {{ ordem() === 'desc' ? 'Z → A' : 'A → Z' }}</p>
+
+<ul>
+  @for (curso of cursosDaPagina(); track curso.id) {
+    <li>{{ curso.nome }}</li>
+  } @empty {
+    <li>Nenhum curso nesta página.</li>
+  }
+</ul>
+
+<p>
+  <button type="button" (click)="paginaAnterior()" [disabled]="pagina() <= 1">Página anterior</button>
+  <button type="button" (click)="proximaPagina()" [disabled]="pagina() >= totalPaginas">Próxima página</button>
+</p>
+
+<p>
+  Ordenar:
+  <!-- routerLink="." = esta mesma rota; queryParamsHandling="merge" mantém a página atual -->
+  <a routerLink="." [queryParams]="{ ordem: 'asc' }" queryParamsHandling="merge">A → Z</a> |
+  <a routerLink="." [queryParams]="{ ordem: 'desc' }" queryParamsHandling="merge">Z → A</a>
+</p>

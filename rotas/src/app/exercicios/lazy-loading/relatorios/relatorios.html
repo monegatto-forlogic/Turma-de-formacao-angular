@@ -1,0 +1,12 @@
+<h4>Relatórios de vendas</h4>
+
+<table>
+  <thead>
+    <tr><th>Mês</th><th>Vendas</th></tr>
+  </thead>
+  <tbody>
+    @for (linha of linhas; track linha.mes) {
+      <tr><td>{{ linha.mes }}</td><td>{{ linha.vendas | currency: 'BRL' }}</td></tr>
+    }
+  </tbody>
+</table>

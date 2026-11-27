@@ -1,0 +1,59 @@
+<h5>Upload com barra de progresso</h5>
+
+<div class="acoes">
+  <input type="file" multiple aria-label="Selecionar arquivos" (change)="aoSelecionarArquivos($event)" />
+  <button type="button" class="primario" [disabled]="arquivos().length === 0 || enviando()" (click)="enviar()">
+    Upload
+  </button>
+</div>
+
+@if (arquivos().length) {
+  <p>Selecionado(s): {{ nomesArquivos() }}</p>
+}
+
+<div class="barra-progresso" role="progressbar" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="progresso()">
+  <div [style.width.%]="progresso()"></div>
+</div>
+<p>{{ progresso() }}%</p>
+
+<p class="carregando">
+  Dica: em localhost o envio é quase instantâneo. O backend fake lê o upload devagar de propósito —
+  escolha um arquivo de alguns MB (ex.: 20 MB) para ver a barra avançar.
+</p>
+
+<h5>Download</h5>
+<div class="acoes">
+  <button type="button" (click)="baixarCsv()">Baixar relatório CSV</button>
+</div>
+
+<h5>Adaptação Angular 20</h5>
+<ul>
+  <li>
+    Os operadores customizados <code>filterResponse()</code> e <code>uploadProgress()</code> de
+    <code>shared/rxjs-operators.ts</code> viraram <code>filtrarResposta()</code> e
+    <code>progressoUpload()</code>, agora tipados: o <code>filter</code> usa um <em>type guard</em>
+    (<code>evento is HttpResponse&lt;T&gt;</code>) e o cálculo checa <code>evento.total</code>, que é opcional.
+  </li>
+  <li>
+    <code>files: Set&lt;File&gt;</code> + <code>progress = 0</code> viraram <code>signal</code>s; o nome dos
+    arquivos, antes escrito com <code>document.getElementById(...).innerHTML</code>, é um
+    <code>computed()</code>; <code>event.srcElement</code> (não padrão) virou
+    <code>event.target as HTMLInputElement</code>.
+  </li>
+  <li>
+    No download, o hack <code>responseType: 'blob' as 'json'</code> virou <code>responseType: 'blob'</code>,
+    que já devolve <code>Observable&lt;Blob&gt;</code>. O ramo <code>window.navigator.msSaveOrOpenBlob</code>
+    (só existia no Internet Explorer) foi removido: basta <code>URL.createObjectURL()</code> + um link
+    temporário com <code>download</code>.
+  </li>
+  <li>
+    O servidor Express + <code>connect-multiparty</code> (porta 8000) foi trocado por rotas customizadas no
+    mesmo script do json-server (<code>server/server.js</code>): <code>POST /upload</code> só conta os bytes
+    recebidos e os relatórios são gerados na hora.
+  </li>
+  <li>
+    Os eventos de progresso de upload dependem do <code>XMLHttpRequest</code>: por isso o
+    <code>app.config.ts</code> usa <code>provideHttpClient()</code> sem <code>withFetch()</code> — a Fetch
+    API não informa progresso de envio.
+  </li>
+</ul>

@@ -1,0 +1,10 @@
+<h4>Detalhes do aluno</h4>
+
+@if (aluno(); as aluno) {
+  <p>Id: {{ aluno.id }}</p>
+  <p>Nome: {{ aluno.nome }}</p>
+  <p>E-mail: {{ aluno.email }}</p>
+  <button type="button" (click)="editar()">Editar</button>
+} @else {
+  <p>Aluno {{ id() }} não encontrado.</p>
+}

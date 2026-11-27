@@ -1,0 +1,14 @@
+.colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.filha {
+  padding-left: 1rem;
+  border-left: 2px solid #eee;
+}
+
+a.ativo {
+  font-weight: bold;
+}

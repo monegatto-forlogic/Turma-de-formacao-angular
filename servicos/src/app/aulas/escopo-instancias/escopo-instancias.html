@@ -1,0 +1,61 @@
+<h5>Sem providers no componente: singleton do root</h5>
+<div class="cards">
+  <app-contador-card titulo="Card compartilhado 1" />
+  <app-contador-card titulo="Card compartilhado 2" />
+</div>
+
+<h5>Com providers: [ContadorService] no componente: uma instância por card</h5>
+<div class="cards">
+  <app-contador-card-isolado titulo="Card isolado 1" />
+  <app-contador-card-isolado titulo="Card isolado 2" />
+</div>
+
+<p>
+  Clique em "Incrementar" em um card compartilhado: os dois mudam juntos, porque
+  mostram a mesma instância. Nos cards isolados cada um conta sozinho. Saia
+  desta página e volte: a contagem dos compartilhados continua (o singleton do
+  root vive enquanto a aplicação estiver aberta), já os isolados recomeçam do
+  zero com números de instância novos — a instância de um componente com
+  <code>providers</code> nasce e morre junto com ele.
+</p>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  O curso original mostrava o mesmo fenômeno trocando o
+  <code>providers: [CursosService]</code> de lugar: no <code>AppModule</code>,
+  nos módulos de feature (<code>CursosModule</code>,
+  <code>CriarCursoModule</code>) ou nos componentes — e conferindo no console
+  quantas vezes o construtor do serviço rodava. Sem NgModules, os lugares onde
+  um serviço pode ser fornecido em Angular 20 são:
+</p>
+<ul>
+  <li>
+    <code>&#64;Injectable(&#123; providedIn: 'root' &#125;)</code> — uma instância
+    para a aplicação inteira, criada sob demanda na primeira injeção e
+    removível por tree-shaking. É o padrão para serviços de estado e de acesso a
+    dados (substitui o <code>providers</code> do <code>AppModule</code>).
+  </li>
+  <li>
+    <code>providers: [ContadorService]</code> no <code>&#64;Component</code> — uma
+    instância por instância do componente, visível para ele e seus filhos, e
+    destruída junto com ele (<code>ngOnDestroy</code> do serviço é chamado).
+    Funciona mesmo que o serviço também tenha <code>providedIn: 'root'</code>: o
+    injetor do componente é consultado primeiro.
+  </li>
+  <li>
+    <code>providers</code> em uma rota (<code>&#123; path: 'admin', providers:
+    [AdminService], loadComponent: ... &#125;</code>) — uma instância compartilhada
+    pelos componentes daquela rota e das rotas filhas. É o substituto direto do
+    <code>providers</code> de um módulo de feature carregado com lazy loading.
+  </li>
+  <li>
+    <code>bootstrapApplication(App, &#123; providers: [...] &#125;)</code> /
+    <code>app.config.ts</code> — também injetor raiz; útil para serviços sem
+    <code>providedIn</code> ou configurados com <code>useClass</code>/<code>useValue</code>/<code>useFactory</code>.
+  </li>
+</ul>
+<p>
+  O "número da instância" usa um campo <code>static</code> da classe — a mesma
+  técnica do <code>static criouNovoCurso</code> do curso original, aqui usada
+  apenas para tornar o escopo visível na tela, e não para trocar mensagens.
+</p>

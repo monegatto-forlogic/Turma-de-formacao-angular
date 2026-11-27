@@ -1,0 +1,56 @@
+<section class="aula">
+  <h3>Aula</h3>
+
+  <p>
+    Um mini-app com três páginas (Home, Cursos e Login) configuradas em
+    <code>configurando-rotas.routes.ts</code>. Os links usam
+    <code>routerLink</code> (navegação sem recarregar a página) e
+    <code>routerLinkActive="ativo"</code> (adiciona a classe ao link da rota
+    atual). Repare também no título da aba do navegador mudando a cada clique.
+  </p>
+
+  <nav class="links-rota">
+    <a routerLink="home" routerLinkActive="ativo">Home</a>
+    <a routerLink="cursos" routerLinkActive="ativo">Cursos</a>
+    <a routerLink="login" routerLinkActive="ativo">Login</a>
+    <a routerLink="rota-que-nao-existe" routerLinkActive="ativo">Link quebrado</a>
+  </nav>
+
+  <!-- O componente da rota ativa é renderizado aqui dentro. -->
+  <div class="saida-rota">
+    <router-outlet />
+  </div>
+
+  <h5>Adaptação Angular 20</h5>
+  <ul>
+    <li>
+      No curso original as rotas ficavam num <code>AppRoutingModule</code> com
+      <code>RouterModule.forRoot(appRoutes, &#123; useHash: true &#125;)</code>.
+      Hoje não existe <code>NgModule</code>: o array <code>Routes</code> é
+      exportado de um arquivo <code>*.routes.ts</code> e registrado com
+      <code>provideRouter(routes)</code> em <code>app.config.ts</code>.
+    </li>
+    <li>
+      <code>useHash: true</code> (URLs com <code>#/cursos</code>) virou a
+      feature <code>withHashLocation()</code>, passada como segundo argumento de
+      <code>provideRouter</code>. Este projeto usa URLs normais (sem
+      <code>#</code>), o padrão atual.
+    </li>
+    <li>
+      <code>RouterLink</code>, <code>RouterLinkActive</code> e
+      <code>RouterOutlet</code> são importados um a um no
+      <code>imports</code> do componente standalone, em vez de virem do
+      <code>RouterModule</code>.
+    </li>
+    <li>
+      A propriedade <code>title</code> da rota é nova (Angular 14+): antes era
+      preciso injetar o serviço <code>Title</code> e chamar
+      <code>setTitle()</code> manualmente em cada componente.
+    </li>
+    <li>
+      Guardas de rota (<code>canActivate</code>, <code>canDeactivate</code>...)
+      e resolvers do curso original não têm aula aqui — veja o mini-doc
+      <code>docs/route-guards.md</code> na raiz do repositório.
+    </li>
+  </ul>
+</section>

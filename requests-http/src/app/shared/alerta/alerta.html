@@ -1,0 +1,11 @@
+@if (alertas.atual(); as alerta) {
+  <div
+    class="alerta"
+    [class.sucesso]="alerta.tipo === 'sucesso'"
+    [class.erro]="alerta.tipo === 'erro'"
+    role="alert"
+  >
+    <span>{{ alerta.texto }}</span>
+    <button type="button" class="fechar" aria-label="Fechar" (click)="alertas.fechar()">×</button>
+  </div>
+}

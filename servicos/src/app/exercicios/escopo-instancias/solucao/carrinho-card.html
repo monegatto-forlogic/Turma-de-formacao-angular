@@ -1,0 +1,17 @@
+<strong>Carrinho de {{ cliente() }}</strong>
+
+<div class="produtos">
+  @for (produto of produtos; track produto.nome) {
+    <button type="button" (click)="carrinho.adicionar(produto)">+ {{ produto.nome }}</button>
+  }
+</div>
+
+<ul>
+  @for (item of carrinho.itens(); track $index) {
+    <li>{{ item.nome }} — {{ item.preco | currency: 'BRL' }}</li>
+  } @empty {
+    <li>Carrinho vazio.</li>
+  }
+</ul>
+<p>Total: {{ carrinho.total() | currency: 'BRL' }}</p>
+<button type="button" (click)="carrinho.esvaziar()">Esvaziar</button>

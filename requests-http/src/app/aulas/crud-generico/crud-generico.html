@@ -1,0 +1,68 @@
+<p>
+  Mesma API de cursos das páginas anteriores, mas agora via <code>CursosCrud</code>, que só herda de
+  <code>CrudService&lt;Curso&gt;</code> (em <code>shared/crud-service.ts</code>) e informa a URL.
+</p>
+
+<div class="acoes">
+  <input
+    type="text"
+    [formControl]="novoCurso"
+    placeholder="Nome do novo curso"
+    aria-label="Nome do novo curso"
+    (keydown.enter)="adicionar()"
+  />
+  <button type="button" class="primario" (click)="adicionar()">Adicionar</button>
+  <button type="button" (click)="carregar()">Atualizar</button>
+  @if (carregando()) {
+    <span class="carregando">Carregando…</span>
+  }
+</div>
+@if (novoCurso.invalid && novoCurso.touched) {
+  <p class="erro-campo">Informe um nome com pelo menos 3 caracteres.</p>
+}
+
+<table class="tabela">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Curso</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (curso of cursos(); track curso.id) {
+      <tr>
+        <td>{{ curso.id }}</td>
+        <td>{{ curso.nome }}</td>
+        <td class="acoes-linha">
+          <button type="button" class="perigo" (click)="remover(curso)">Remover</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="3">Nenhum curso na lista.</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<h5>Adaptação Angular 20</h5>
+<ul>
+  <li>
+    O <code>CrudService&lt;T&gt;</code> original acessava <code>record['id']</code> sem garantia de que
+    <code>T</code> tivesse <code>id</code>. Agora há uma restrição de tipo:
+    <code>CrudService&lt;T extends &#123; id?: number &#125;&gt;</code>, e os métodos devolvem
+    <code>Observable&lt;T&gt;</code>/<code>Observable&lt;T[]&gt;</code> tipados.
+  </li>
+  <li>
+    No original, a subclasse precisava receber o <code>HttpClient</code> no construtor só para repassá-lo:
+    <code>super(http, url)</code>. Com <code>inject(HttpClient)</code> na classe base, a subclasse só
+    chama <code>super('/api/cursos')</code>. A classe base virou <code>abstract</code>, já que sozinha
+    ela não sabe a URL.
+  </li>
+  <li>
+    <code>Cursos2Service</code> virou <code>CursosCrud</code> (sem sufixo <code>Service</code>, seguindo o
+    guia de estilo do Angular 20), e a URL <code>environment.API + 'cursos'</code> virou
+    <code>/api/cursos</code> (proxy do dev server).
+  </li>
+</ul>

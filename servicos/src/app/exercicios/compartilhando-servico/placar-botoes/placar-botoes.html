@@ -1,0 +1,5 @@
+<h6>Mesa (app-ex-placar-botoes)</h6>
+<button type="button" (click)="placar.marcar('A')">+1 Time A</button>
+<button type="button" (click)="placar.marcar('B')">+1 Time B</button>
+<button type="button" (click)="placar.zerar()">Zerar</button>
+<p>Visto pela mesa: {{ placar.timeA() }} x {{ placar.timeB() }}</p>

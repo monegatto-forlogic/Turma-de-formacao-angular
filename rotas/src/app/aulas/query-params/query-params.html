@@ -1,0 +1,52 @@
+<section class="aula">
+  <h3>Aula</h3>
+
+  <p>
+    A lista de cursos é paginada pelo query param <code>?pagina=</code> e
+    ordenada por <code>?ordem=</code>. Acompanhe a barra de endereço enquanto
+    clica: a página atual fica na URL, então dá para recarregar, voltar
+    (botão do navegador) ou compartilhar o link sem perder o estado.
+  </p>
+
+  <nav class="links-rota">
+    <!-- [queryParams] adiciona ?pagina=1 ao link -->
+    <a routerLink="cursos" [queryParams]="{ pagina: 1 }">Cursos (página 1)</a>
+    <a routerLink="cursos" [queryParams]="{ pagina: 3 }">Ir direto para a página 3</a>
+  </nav>
+
+  <div class="saida-rota">
+    <router-outlet />
+  </div>
+
+  <h5>Adaptação Angular 20</h5>
+  <ul>
+    <li>
+      O original fazia <code>this.route.queryParams.subscribe(...)</code> no
+      <code>ngOnInit</code> e <code>unsubscribe()</code> no
+      <code>ngOnDestroy</code>. Agora <code>withComponentInputBinding()</code>
+      também liga <strong>query params</strong> a <code>input()</code>:
+      <code>pagina = input(1, &#123; transform: ... numberAttribute ... &#125;)</code>.
+    </li>
+    <li>
+      Query params chegam como <code>string</code> (e chegam
+      <code>undefined</code> quando não estão na URL — o Router sobrescreve o
+      valor padrão do input). Por isso o <code>transform</code> usa
+      <code>numberAttribute(valor, 1)</code>: converte para número e cai em 1
+      se o valor não existir ou não for numérico. No original,
+      <code>this.pagina</code> era na verdade uma string e
+      <code>++this.pagina</code> funcionava por coerção.
+    </li>
+    <li>
+      Os botões usam <code>router.navigate([], &#123; relativeTo, queryParams, queryParamsHandling: 'merge' &#125;)</code>:
+      <code>[]</code> + <code>relativeTo</code> mantém a rota atual, e
+      <code>'merge'</code> preserva os outros query params (a
+      <code>ordem</code> não se perde ao trocar de página). O original
+      navegava para o caminho absoluto <code>['/cursos']</code> e perdia
+      qualquer outro parâmetro.
+    </li>
+    <li>
+      A lista da página é um <code>computed()</code> derivado dos inputs — sem
+      estado duplicado no componente. <code>*ngFor</code> virou <code>&#64;for</code>.
+    </li>
+  </ul>
+</section>

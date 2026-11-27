@@ -1,0 +1,23 @@
+<div class="enunciado">
+  <h6>Exercício: barra de progresso e download de TXT</h6>
+  <ol>
+    <li>Faça o upload de um arquivo grande (alguns MB): ele chega ao servidor, mas a barra fica em 0%.</li>
+    <li>Em <code>operadores-upload.ts</code>, implemente <code>progressoUpload()</code> tratando o evento <code>HttpEventType.UploadProgress</code>.</li>
+    <li>Em <code>upload-download.ts</code>, implemente <code>baixarTxt()</code> usando <code>download()</code> e <code>salvarArquivo()</code> do serviço <code>UploadArquivos</code>.</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/operadores-upload.ts</code> e <code>solucao/upload-download.ts</code>.</p>
+</div>
+
+<div class="acoes">
+  <input type="file" aria-label="Selecionar arquivo" (change)="aoSelecionarArquivo($event)" />
+  <button type="button" class="primario" [disabled]="!arquivo() || enviando()" (click)="enviar()">Upload</button>
+</div>
+
+<div class="barra-progresso" role="progressbar" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="progresso()">
+  <div [style.width.%]="progresso()"></div>
+</div>
+<p>{{ progresso() }}%</p>
+
+<div class="acoes">
+  <button type="button" (click)="baixarTxt()">Baixar relatório TXT</button>
+</div>

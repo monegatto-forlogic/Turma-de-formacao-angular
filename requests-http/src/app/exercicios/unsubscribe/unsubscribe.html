@@ -1,0 +1,27 @@
+<div class="enunciado">
+  <h6>Exercício: o relógio que não para</h6>
+  <ol>
+    <li>Clique em <em>Mostrar / Destruir relógio</em> algumas vezes e observe os contadores abaixo e o console: o <code>interval</code> continua rodando mesmo com o relógio destruído.</li>
+    <li>Em <code>relogio.ts</code>, adicione <code>takeUntilDestroyed()</code> ao <code>pipe</code> do <code>interval</code>.</li>
+    <li>Recarregue a página (F5) e repita: com o relógio destruído, <em>assinaturas ativas</em> deve voltar a 0 e os tiques devem parar.</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/relogio.ts</code>.</p>
+</div>
+
+<div class="acoes">
+  <button type="button" class="perigo" (click)="alternarRelogio()">Mostrar / Destruir relógio</button>
+</div>
+
+@if (mostrarRelogio()) {
+  <app-ex-relogio />
+} @else {
+  <p class="carregando">Relógio destruído.</p>
+}
+
+<ul class="indicadores">
+  <li>
+    Assinaturas ativas do <code>interval</code>: <strong>{{ monitor.assinaturasAtivas() }}</strong>
+    (deveria ser {{ mostrarRelogio() ? 1 : 0 }})
+  </li>
+  <li>Tiques registrados desde que a página abriu: <strong>{{ monitor.totalTiques() }}</strong></li>
+</ul>

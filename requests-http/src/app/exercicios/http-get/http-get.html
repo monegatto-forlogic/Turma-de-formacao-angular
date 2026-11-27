@@ -1,0 +1,43 @@
+<div class="enunciado">
+  <h6>Exercício: lista de alunos com tratamento de erro</h6>
+  <ol>
+    <li>Em <code>alunos-api.ts</code>, implemente <code>listar()</code> com <code>http.get&lt;Aluno[]&gt;('/api/alunos')</code> no lugar do <code>of([])</code>.</li>
+    <li>Em <code>http-get.ts</code>, adicione <code>catchError</code> em <code>carregarAlunos()</code>: marque o signal <code>erro</code>, mostre um alerta com <code>Alertas.erro()</code> e devolva <code>EMPTY</code>.</li>
+    <li>Teste com o backend rodando (a lista aparece) e parado (aparece a mensagem de erro, sem erro não tratado no console).</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/http-get.ts</code> e <code>solucao/alunos-api.ts</code>.</p>
+</div>
+
+<div class="acoes">
+  <strong>Alunos</strong>
+  <button type="button" (click)="atualizar()">Atualizar</button>
+</div>
+
+@if (alunos$ | async; as alunos) {
+  <table class="tabela">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Nome</th>
+        <th>E-mail</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (aluno of alunos; track aluno.id) {
+        <tr>
+          <td>{{ aluno.id }}</td>
+          <td>{{ aluno.nome }}</td>
+          <td>{{ aluno.email }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="3">Nenhum aluno encontrado.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else if (erro()) {
+  <p class="mensagem-erro">Não foi possível carregar os alunos. O backend fake está rodando?</p>
+} @else {
+  <p class="carregando">Carregando alunos…</p>
+}

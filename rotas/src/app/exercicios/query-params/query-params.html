@@ -1,0 +1,29 @@
+<section class="exercicio">
+  <h3>Exercício</h3>
+
+  <div class="enunciado">
+    <h6>Exercício: filtro de produtos por ?categoria=</h6>
+    <ol>
+      <li>
+        Em <code>produtos-filtrados/produtos-filtrados.ts</code>, declare o input
+        <code>categoria</code> — o Router vai preenchê-lo com o query param
+        <code>?categoria=</code>.
+      </li>
+      <li>
+        Implemente <code>filtrar()</code> com <code>router.navigate([], ...)</code>,
+        definindo o query param <code>categoria</code> (use
+        <code>null</code> no botão "Todas" para removê-lo da URL).
+      </li>
+      <li>
+        Faça o <code>computed()</code> <code>produtosVisiveis</code> filtrar pela
+        categoria. Teste recarregando a página e usando o botão voltar do
+        navegador: o filtro deve se manter.
+      </li>
+    </ol>
+    <p class="dica-solucao">Solução de referência em <code>solucao/produtos-filtrados.ts</code>.</p>
+  </div>
+
+  <div class="saida-rota">
+    <router-outlet />
+  </div>
+</section>

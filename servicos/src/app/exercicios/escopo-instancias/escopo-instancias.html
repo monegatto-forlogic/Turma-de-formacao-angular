@@ -1,0 +1,15 @@
+<div class="enunciado">
+  <h6>Exercício: um carrinho por cliente</h6>
+  <ol>
+    <li>Adicione um produto no carrinho da Ana e repare no bug: o item aparece também nos carrinhos do Bruno e da Carla.</li>
+    <li>Em <code>carrinho-card/carrinho-card.ts</code>, adicione <code>providers: [CarrinhoService]</code> ao <code>&#64;Component</code>.</li>
+    <li>Confira que cada carrinho passa a ter seus próprios itens e total, e que "Esvaziar" só limpa o carrinho clicado.</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/carrinho-card.ts</code>.</p>
+</div>
+
+<div class="carrinhos">
+  @for (cliente of clientes; track cliente) {
+    <app-ex-carrinho-card [cliente]="cliente" />
+  }
+</div>

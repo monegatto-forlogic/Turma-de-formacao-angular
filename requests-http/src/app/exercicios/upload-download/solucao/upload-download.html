@@ -1,0 +1,15 @@
+<h6>Exercício: barra de progresso e download de TXT (solução)</h6>
+
+<div class="acoes">
+  <input type="file" aria-label="Selecionar arquivo" (change)="aoSelecionarArquivo($event)" />
+  <button type="button" class="primario" [disabled]="!arquivo() || enviando()" (click)="enviar()">Upload</button>
+</div>
+
+<div class="barra-progresso" role="progressbar" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="progresso()">
+  <div [style.width.%]="progresso()"></div>
+</div>
+<p>{{ progresso() }}%</p>
+
+<div class="acoes">
+  <button type="button" (click)="baixarTxt()">Baixar relatório TXT</button>
+</div>

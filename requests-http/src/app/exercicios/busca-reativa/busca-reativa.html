@@ -1,0 +1,26 @@
+<div class="enunciado">
+  <h6>Exercício: busca de cursos sem requisições desnecessárias</h6>
+  <ol>
+    <li>Digite "angular" no campo e veja o contador: uma requisição por tecla (abra também a aba <em>Network</em> do DevTools).</li>
+    <li>Em <code>busca-reativa.ts</code>, adicione <code>debounceTime(300)</code> e <code>distinctUntilChanged()</code> depois do <code>map</code>.</li>
+    <li>Troque <code>mergeMap</code> por <code>switchMap</code>. Digite de novo: o contador deve subir bem menos.</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/busca-reativa.ts</code>.</p>
+</div>
+
+<div class="acoes">
+  <input type="text" [formControl]="campoBusca" placeholder="Buscar curso (ex.: angular)" aria-label="Buscar curso" />
+  <span>Requisições feitas: <strong>{{ requisicoes() }}</strong></span>
+</div>
+
+@if (erro()) {
+  <p class="mensagem-erro">Não foi possível buscar os cursos. O backend fake está rodando?</p>
+}
+
+<ul>
+  @for (curso of resultados(); track curso.id) {
+    <li>{{ curso.nome }}</li>
+  } @empty {
+    <li class="carregando">Nenhum curso para mostrar.</li>
+  }
+</ul>

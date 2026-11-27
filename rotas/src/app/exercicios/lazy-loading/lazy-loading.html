@@ -1,0 +1,39 @@
+<section class="exercicio">
+  <h3>Exercício</h3>
+
+  <div class="enunciado">
+    <h6>Exercício: carregar "Relatórios" sob demanda</h6>
+    <ol>
+      <li>
+        Abra o DevTools (F12) → aba <strong>Network</strong> → filtro
+        <strong>JS</strong>, recarregue a página e clique em "Relatórios".
+        Hoje <strong>nenhum</strong> arquivo novo é baixado: o componente já veio
+        no bundle principal (<code>component: Relatorios</code>).
+      </li>
+      <li>
+        Em <code>lazy-loading.routes.ts</code>, troque <code>component</code> por
+        <code>loadComponent</code> com <code>import()</code> dinâmico.
+      </li>
+      <li>
+        Apague o <code>import &#123; Relatorios &#125;</code> estático do topo do
+        arquivo (senão o componente continua no bundle principal).
+      </li>
+      <li>
+        Recarregue e clique de novo: agora deve aparecer um
+        <code>chunk-*.js</code> novo na aba Network, só no primeiro clique. No
+        terminal do <code>ng serve</code>/<code>ng build</code>, ele aparece em
+        <em>Lazy chunk files</em>.
+      </li>
+    </ol>
+    <p class="dica-solucao">Solução de referência em <code>solucao/lazy-loading.routes.ts</code>.</p>
+  </div>
+
+  <nav class="links-rota">
+    <a routerLink="." routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }">Início</a>
+    <a routerLink="relatorios" routerLinkActive="ativo">Relatórios</a>
+  </nav>
+
+  <div class="saida-rota">
+    <router-outlet />
+  </div>
+</section>

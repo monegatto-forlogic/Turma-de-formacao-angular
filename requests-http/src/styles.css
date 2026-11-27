@@ -1,0 +1,175 @@
+/* You can add global styles to this file, and also import other style files */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+section.aula,
+section.exercicio {
+  margin-bottom: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+section.aula {
+  border-left: 4px solid #1976d2;
+}
+
+section.exercicio {
+  border-left: 4px solid #43a047;
+  background: #fafafa;
+}
+
+section.aula h3,
+section.exercicio h3 {
+  margin-top: 0;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: #666;
+}
+
+code {
+  background: #f0f0f0;
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+}
+
+.enunciado {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px dashed #f57c00;
+  border-radius: 6px;
+  background: #fff8e1;
+}
+
+.enunciado h6 {
+  margin: 0 0 0.4rem;
+  color: #e65100;
+}
+
+.enunciado ol {
+  margin: 0 0 0.4rem;
+  padding-left: 1.2rem;
+}
+
+.dica-solucao {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+/* --- Estilos compartilhados pelas aulas/exercícios de HTTP --- */
+
+.requer-api {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background: #e3f2fd;
+  font-size: 0.85rem;
+}
+
+table.tabela {
+  width: 100%;
+  margin: 0.5rem 0;
+  border-collapse: collapse;
+}
+
+.tabela th,
+.tabela td {
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+}
+
+.tabela th {
+  background: #f5f5f5;
+}
+
+.tabela td.acoes-linha {
+  text-align: right;
+  white-space: nowrap;
+}
+
+button {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.primario {
+  border-color: #1976d2;
+  background: #1976d2;
+  color: #fff;
+}
+
+button.perigo {
+  border-color: #c62828;
+  color: #c62828;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  max-width: 360px;
+  margin-bottom: 0.6rem;
+}
+
+.campo input {
+  padding: 0.35rem 0.5rem;
+  font: inherit;
+}
+
+.erro-campo {
+  font-size: 0.8rem;
+  color: #c62828;
+}
+
+.mensagem-erro {
+  color: #c62828;
+}
+
+.carregando {
+  color: #666;
+  font-style: italic;
+}
+
+.barra-progresso {
+  height: 1.25rem;
+  margin: 0.5rem 0;
+  border-radius: 4px;
+  background: #e0e0e0;
+  overflow: hidden;
+}
+
+.barra-progresso > div {
+  height: 100%;
+  background: #43a047;
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  text-align: center;
+  transition: width 0.2s;
+}

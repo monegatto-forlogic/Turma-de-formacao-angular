@@ -1,0 +1,12 @@
+<h5>Criar curso (app-criar-curso)</h5>
+
+<input type="text" #cursoInput placeholder="Nome do curso" />
+<button type="button" (click)="onAddCurso(cursoInput.value); cursoInput.value = ''">Adicionar curso</button>
+
+<ul>
+  @for (curso of cursos(); track $index) {
+    <li>{{ curso }}</li>
+  }
+</ul>
+
+<app-receber-curso-criado />

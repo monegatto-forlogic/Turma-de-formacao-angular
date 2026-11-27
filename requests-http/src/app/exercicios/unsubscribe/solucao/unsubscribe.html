@@ -1,0 +1,19 @@
+<h6>Exercício: o relógio que não para (solução)</h6>
+
+<div class="acoes">
+  <button type="button" class="perigo" (click)="alternarRelogio()">Mostrar / Destruir relógio</button>
+</div>
+
+@if (mostrarRelogio()) {
+  <app-ex-relogio-solucao />
+} @else {
+  <p class="carregando">Relógio destruído.</p>
+}
+
+<ul class="indicadores">
+  <li>
+    Assinaturas ativas do <code>interval</code>: <strong>{{ monitor.assinaturasAtivas() }}</strong>
+    (deveria ser {{ mostrarRelogio() ? 1 : 0 }})
+  </li>
+  <li>Tiques registrados desde que a página abriu: <strong>{{ monitor.totalTiques() }}</strong></li>
+</ul>

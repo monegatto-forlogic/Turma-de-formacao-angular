@@ -1,0 +1,25 @@
+<h4>{{ aluno() ? 'Editar aluno' : 'Novo aluno' }}</h4>
+
+@if (id() !== undefined && !aluno()) {
+  <p>Aluno {{ id() }} não encontrado.</p>
+} @else {
+  <form [formGroup]="formulario" (ngSubmit)="salvar()">
+    <div class="campo">
+      <label for="aluno-id">#</label>
+      <input id="aluno-id" type="text" [value]="aluno()?.id ?? '(novo)'" disabled />
+    </div>
+    <div class="campo">
+      <label for="aluno-nome">Nome</label>
+      <input id="aluno-nome" type="text" formControlName="nome" />
+    </div>
+    <div class="campo">
+      <label for="aluno-email">E-mail</label>
+      <input id="aluno-email" type="email" formControlName="email" />
+    </div>
+    @if (formulario.touched && formulario.invalid) {
+      <p class="erro">Preencha nome e um e-mail válido.</p>
+    }
+    <button type="submit">Salvar</button>
+    <a routerLink="..">Cancelar</a>
+  </form>
+}

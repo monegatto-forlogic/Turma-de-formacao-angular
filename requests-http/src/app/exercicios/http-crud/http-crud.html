@@ -1,0 +1,61 @@
+<div class="enunciado">
+  <h6>Exercício: remover alunos (DELETE)</h6>
+  <ol>
+    <li>Listar e cadastrar alunos já funcionam. Em <code>alunos-api.ts</code>, implemente <code>remover(id)</code> com <code>http.delete&lt;void&gt;</code>.</li>
+    <li>Em <code>http-crud.ts</code>, implemente <code>remover(aluno)</code>: confirme com <code>confirm()</code>, chame o serviço, mostre o alerta de sucesso/erro e recarregue a lista.</li>
+    <li>Dica: o backend guarda as alterações em <code>server/db.json</code>; <code>npm run api:reset</code> restaura os dados iniciais.</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/http-crud.ts</code> e <code>solucao/alunos-api.ts</code>.</p>
+</div>
+
+<form [formGroup]="formulario" (ngSubmit)="criar()">
+  @let nome = formulario.controls.nome;
+  @let email = formulario.controls.email;
+
+  <div class="campo">
+    <label for="ex-nome-aluno">Nome</label>
+    <input id="ex-nome-aluno" type="text" formControlName="nome" />
+    @if (nome.invalid && (nome.touched || enviado())) {
+      <span class="erro-campo">Informe um nome com pelo menos 3 caracteres.</span>
+    }
+  </div>
+
+  <div class="campo">
+    <label for="ex-email-aluno">E-mail</label>
+    <input id="ex-email-aluno" type="email" formControlName="email" />
+    @if (email.invalid && (email.touched || enviado())) {
+      <span class="erro-campo">Informe um e-mail válido.</span>
+    }
+  </div>
+
+  <div class="acoes">
+    <button type="submit" class="primario">Cadastrar</button>
+  </div>
+</form>
+
+<table class="tabela">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Nome</th>
+      <th>E-mail</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (aluno of alunos(); track aluno.id) {
+      <tr>
+        <td>{{ aluno.id }}</td>
+        <td>{{ aluno.nome }}</td>
+        <td>{{ aluno.email }}</td>
+        <td class="acoes-linha">
+          <button type="button" class="perigo" (click)="remover(aluno)">Remover</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="4">Nenhum aluno na lista.</td>
+      </tr>
+    }
+  </tbody>
+</table>

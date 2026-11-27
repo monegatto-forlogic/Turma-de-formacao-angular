@@ -1,0 +1,9 @@
+<h4>Lista de cursos</h4>
+
+<ul>
+  @for (curso of cursos; track curso.id) {
+    <!-- Link relativo: a partir de "cursos", [curso.id] vira "cursos/1", "cursos/2"... -->
+    <li><a [routerLink]="[curso.id]">{{ curso.nome }}</a></li>
+  }
+  <li><a [routerLink]="[99]">Curso 99 (não existe)</a></li>
+</ul>

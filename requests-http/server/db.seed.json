@@ -1,0 +1,18 @@
+{
+  "cursos": [
+    { "id": 1, "nome": "Angular" },
+    { "id": 2, "nome": "Java" },
+    { "id": 3, "nome": "Angular Material" },
+    { "id": 4, "nome": "RxJS" },
+    { "id": 5, "nome": "TypeScript" },
+    { "id": 6, "nome": "Spring Boot" },
+    { "id": 7, "nome": "JavaScript" }
+  ],
+  "alunos": [
+    { "id": 1, "nome": "Ana Souza", "email": "ana.souza@exemplo.com" },
+    { "id": 2, "nome": "Bruno Lima", "email": "bruno.lima@exemplo.com" },
+    { "id": 3, "nome": "Carla Mendes", "email": "carla.mendes@exemplo.com" },
+    { "id": 4, "nome": "Diego Rocha", "email": "diego.rocha@exemplo.com" },
+    { "id": 5, "nome": "Elisa Martins", "email": "elisa.martins@exemplo.com" }
+  ]
+}

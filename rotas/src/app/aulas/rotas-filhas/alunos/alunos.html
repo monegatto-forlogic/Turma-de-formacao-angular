@@ -1,0 +1,17 @@
+<div class="colunas">
+  <div>
+    <h4>Lista de alunos</h4>
+    <ul>
+      @for (aluno of alunos(); track aluno.id) {
+        <!-- Relativo à rota "alunos": vira "alunos/1", "alunos/2"... -->
+        <li><a [routerLink]="[aluno.id]" routerLinkActive="ativo">{{ aluno.nome }}</a></li>
+      }
+    </ul>
+    <p><a routerLink="novo" routerLinkActive="ativo">+ Novo aluno</a></p>
+  </div>
+
+  <div class="filha">
+    <!-- Aqui entram as rotas filhas: novo, :id e :id/editar -->
+    <router-outlet />
+  </div>
+</div>

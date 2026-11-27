@@ -1,0 +1,96 @@
+<form [formGroup]="formulario" (ngSubmit)="salvar()">
+  <div class="campo">
+    <label for="nome-curso">
+      {{ idEmEdicao() ? 'Editando curso #' + idEmEdicao() : 'Novo curso' }}
+    </label>
+    <input id="nome-curso" type="text" formControlName="nome" placeholder="Nome do curso" />
+
+    @let nome = formulario.controls.nome;
+    @if (nome.invalid && (nome.touched || enviado())) {
+      @if (nome.hasError('required')) {
+        <span class="erro-campo">Por favor informe um nome para o curso.</span>
+      }
+      @if (nome.hasError('minlength')) {
+        <span class="erro-campo">
+          Nome precisa ter no mínimo {{ nome.getError('minlength').requiredLength }} caracteres.
+        </span>
+      }
+      @if (nome.hasError('maxlength')) {
+        <span class="erro-campo">
+          Nome precisa ter no máximo {{ nome.getError('maxlength').requiredLength }} caracteres.
+        </span>
+      }
+    }
+  </div>
+
+  <div class="acoes">
+    <button type="submit" class="primario" [disabled]="salvando()">Salvar</button>
+    <button type="button" (click)="cancelar()">Cancelar</button>
+  </div>
+</form>
+
+<div class="acoes">
+  <strong>Cursos</strong>
+  <button type="button" (click)="carregar()">Atualizar</button>
+  @if (carregando()) {
+    <span class="carregando">Carregando…</span>
+  }
+</div>
+
+<table class="tabela">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Curso</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (curso of cursos(); track curso.id) {
+      <tr>
+        <td>{{ curso.id }}</td>
+        <td>{{ curso.nome }}</td>
+        <td class="acoes-linha">
+          <button type="button" (click)="editar(curso)">Editar</button>
+          <button type="button" class="perigo" (click)="remover(curso)">Remover</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="3">Nenhum curso na lista.</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<h5>Adaptação Angular 20</h5>
+<ul>
+  <li>
+    No original, criar/editar ficavam em rotas próprias (<code>cursos/novo</code> e
+    <code>cursos/editar/:id</code>) e um <code>CursoResolverGuard</code> (classe que implementa
+    <code>Resolve</code>) carregava o curso antes de abrir o formulário. Aqui tudo fica na mesma página:
+    "Editar" chama <code>buscarPorId()</code> e preenche o formulário. Em Angular 20, esse resolver seria
+    uma <em>função</em> <code>ResolveFn&lt;Curso&gt;</code>, entregue ao componente como
+    <code>input()</code> com <code>withComponentInputBinding()</code>.
+  </li>
+  <li>
+    <code>salvar()</code> continua decidindo entre <code>PUT</code> e <code>POST</code> pelo
+    <code>id</code>, como o <code>save()</code> original — agora com tipos (<code>CursoParaSalvar</code>)
+    em vez de parâmetros sem tipo.
+  </li>
+  <li>
+    <code>this.fb.group(...)</code> virou um formulário tipado (<code>formBuilder.nonNullable.group</code>);
+    <code>hasError('nome')['minlength']</code> virou <code>nome.hasError('minlength')</code>/<code>getError()</code>,
+    com <code>&#64;let</code> e <code>&#64;if</code> no lugar de <code>*ngIf</code>.
+  </li>
+  <li>
+    <code>subscribe(sucesso, erro)</code> (assinatura deprecada) virou <code>subscribe(&#123; next, error &#125;)</code>,
+    e o <code>take(1)</code> do serviço saiu: uma requisição HTTP já completa após a resposta.
+    <code>takeUntilDestroyed()</code> cancela a requisição se a página for fechada antes da resposta.
+  </li>
+  <li>
+    O modal de confirmação e o <code>AlertModalService</code> (ngx-bootstrap) viraram
+    <code>confirm()</code> nativo e o serviço <code>Alertas</code>; depois de cada operação a lista é
+    recarregada (no original, <code>location.back()</code> voltava para a lista).
+  </li>
+</ul>

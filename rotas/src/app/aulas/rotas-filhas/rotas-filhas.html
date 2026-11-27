@@ -1,0 +1,47 @@
+<section class="aula">
+  <h3>Aula</h3>
+
+  <p>
+    A rota <code>alunos</code> tem rotas filhas (<code>children</code>):
+    <code>novo</code>, <code>:id</code> e <code>:id/editar</code>. O componente
+    <code>Alunos</code> continua na tela (a lista à esquerda) e só o
+    <code>&lt;router-outlet /&gt;</code> dele, à direita, troca de conteúdo.
+    Repare que já são três outlets aninhados: o do app, o desta página e o do
+    <code>Alunos</code>.
+  </p>
+
+  <div class="saida-rota">
+    <router-outlet />
+  </div>
+
+  <h5>Adaptação Angular 20</h5>
+  <ul>
+    <li>
+      As rotas filhas eram declaradas num <code>AlunosRoutingModule</code> com
+      <code>RouterModule.forChild(alunosRoutes)</code> e carregadas com
+      <code>loadChildren: 'app/alunos/alunos.module#AlunosModule'</code>. Aqui
+      o array fica em <code>rotas-filhas.routes.ts</code>, com a mesma
+      propriedade <code>children</code> — a sintaxe das rotas filhas em si não
+      mudou.
+    </li>
+    <li>
+      <code>AlunoDetalhe</code> e <code>AlunoForm</code> leem o
+      <code>:id</code> com <code>id = input&lt;string&gt;()</code> e derivam o
+      aluno com <code>computed()</code>, em vez de
+      <code>route.params.subscribe</code> + <code>ngOnDestroy</code>.
+    </li>
+    <li>
+      O formulário usa <strong>Reactive Forms tipado</strong>
+      (<code>formBuilder.nonNullable.group</code>) no lugar do
+      <code>[(ngModel)]</code> do original; um <code>effect()</code> preenche
+      o form sempre que o <code>:id</code> muda.
+    </li>
+    <li>
+      O original usava um resolver (<code>resolve: &#123; aluno &#125;</code>),
+      um <code>canActivateChild</code> e um <code>canDeactivate</code> nestas
+      rotas. Eles ficaram de fora — a sintaxe funcional atual
+      (<code>ResolveFn</code>, <code>CanDeactivateFn</code>...) está no mini-doc
+      <code>docs/route-guards.md</code>.
+    </li>
+  </ul>
+</section>

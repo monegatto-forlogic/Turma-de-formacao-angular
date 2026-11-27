@@ -1,0 +1,8 @@
+<h5>Lista de cursos (app-cursos, componente irmão)</h5>
+
+<ul>
+  @for (curso of cursos(); track $index) {
+    <li>{{ curso }}</li>
+  }
+</ul>
+<p>Cursos criados nesta sessão: {{ totalCriados() }}</p>

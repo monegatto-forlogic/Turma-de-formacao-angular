@@ -1,0 +1,41 @@
+<div class="enunciado">
+  <h6>Exercício: AlunosCrud reaproveitando o CrudService</h6>
+  <ol>
+    <li>Em <code>alunos-crud.ts</code>, faça <code>AlunosCrud</code> estender <code>CrudService&lt;Aluno&gt;</code> chamando <code>super('/api/alunos')</code> no construtor.</li>
+    <li>Em <code>crud-generico.ts</code>, implemente <code>carregar()</code> com o método herdado <code>listar()</code> (lembre de importar <code>takeUntilDestroyed</code>).</li>
+    <li>Repare que você não escreveu nenhuma chamada <code>http.get</code>: ela veio da classe base.</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/alunos-crud.ts</code> e <code>solucao/crud-generico.ts</code>.</p>
+</div>
+
+<div class="acoes">
+  <strong>Alunos (via AlunosCrud)</strong>
+  <button type="button" (click)="carregar()">Atualizar</button>
+</div>
+
+@if (carregado()) {
+  <table class="tabela">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Nome</th>
+        <th>E-mail</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (aluno of alunos(); track aluno.id) {
+        <tr>
+          <td>{{ aluno.id }}</td>
+          <td>{{ aluno.nome }}</td>
+          <td>{{ aluno.email }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="3">Nenhum aluno encontrado.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else {
+  <p class="carregando">Nenhum aluno carregado ainda — complete o <code>AlunosCrud</code> e o método <code>carregar()</code>.</p>
+}

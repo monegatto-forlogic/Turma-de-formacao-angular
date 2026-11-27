@@ -1,0 +1,37 @@
+<h5>Lista de cursos (vinda do CursosService)</h5>
+<ul>
+  @for (curso of cursos; track curso) {
+    <li>{{ curso }}</li>
+  }
+</ul>
+<p>
+  Abra o console do navegador (F12): o <code>CursosService</code> registra
+  "Obtendo lista de cursos" por meio do <code>LogService</code>, que ele mesmo
+  recebeu por injeção de dependência.
+</p>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  No curso original os serviços eram <code>&#64;Injectable()</code> sem
+  configuração e precisavam ser registrados em um <code>providers</code> — o
+  <code>LogService</code> no <code>AppModule</code> e o
+  <code>CursosService</code> no próprio componente. Aqui os dois usam
+  <code>&#64;Injectable(&#123; providedIn: 'root' &#125;)</code>: o serviço se
+  registra sozinho no injetor raiz, não existe NgModule para declará-lo e, se
+  ninguém o injetar, ele nem entra no bundle (tree-shaking).
+</p>
+<p>
+  A injeção também mudou de lugar: em vez de
+  <code>constructor(private cursosService: CursosService)</code>, o componente
+  declara <code>private cursosService = inject(CursosService)</code> como campo
+  da classe — e o <code>CursosService</code> faz o mesmo com o
+  <code>LogService</code>. O efeito é idêntico (o Angular entrega a instância
+  existente), mas o código fica mais curto, funciona com herança sem repassar
+  parâmetros para <code>super()</code> e não depende dos metadados de tipo do
+  TypeScript. O <code>new CursosService()</code> que aparece comentado no curso
+  original continua sendo o que <em>não</em> fazer: ele ignoraria o injetor,
+  criaria uma cópia nova a cada uso e obrigaria você a montar as dependências
+  na mão. Por fim, <code>*ngFor</code> virou <code>&#64;for</code> e o
+  <code>ngOnInit</code> deixou de ser necessário, já que o
+  <code>inject()</code> está disponível na inicialização dos campos.
+</p>

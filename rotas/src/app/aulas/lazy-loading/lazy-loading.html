@@ -1,0 +1,49 @@
+<section class="aula">
+  <h3>Aula</h3>
+
+  <p>
+    Abra o DevTools (F12) na aba <strong>Network</strong>, filtre por
+    <strong>JS</strong> e clique nos links abaixo. Na primeira visita a
+    "Sobre" e a "Admin", aparece o download de um arquivo
+    <code>chunk-*.js</code> novo; nas visitas seguintes, não (o código já está
+    em memória). "Início" não baixa nada: ele já veio no bundle principal.
+  </p>
+
+  <nav class="links-rota">
+    <a routerLink="." routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }">Início (eager)</a>
+    <a routerLink="sobre" routerLinkActive="ativo">Sobre (loadComponent)</a>
+    <a routerLink="admin" routerLinkActive="ativo">Admin (loadChildren)</a>
+  </nav>
+
+  <div class="saida-rota">
+    <router-outlet />
+  </div>
+
+  <h5>Adaptação Angular 20</h5>
+  <ul>
+    <li>
+      O original usava strings mágicas:
+      <code>loadChildren: 'app/cursos/cursos.module#CursosModule'</code>, que
+      exigiam um <code>NgModule</code> com <code>RouterModule.forChild()</code>.
+      Hoje é um <code>import()</code> dinâmico de verdade, checado pelo
+      TypeScript: <code>loadChildren: () =&gt; import('./admin/admin.routes').then((m) =&gt; m.ADMIN_ROUTES)</code>
+      — e o alvo é só um array <code>Routes</code>, sem módulo.
+    </li>
+    <li>
+      <code>loadComponent</code> é novo (componentes standalone): carrega um
+      único componente sob demanda, sem precisar de um arquivo de rotas
+      próprio.
+    </li>
+    <li>
+      Para baixar os chunks em segundo plano logo depois que o app abre (sem
+      esperar o clique), existe
+      <code>provideRouter(routes, withPreloading(PreloadAllModules))</code> —
+      o antigo <code>RouterModule.forRoot(routes, &#123; preloadingStrategy &#125;)</code>.
+      Não ativamos aqui para você conseguir ver o carregamento na aba Network.
+    </li>
+    <li>
+      O <code>canLoad</code> do original virou <code>canMatch</code> (guard
+      funcional) — veja <code>docs/route-guards.md</code>.
+    </li>
+  </ul>
+</section>

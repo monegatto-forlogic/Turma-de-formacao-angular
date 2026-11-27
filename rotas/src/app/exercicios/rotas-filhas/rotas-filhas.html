@@ -1,0 +1,28 @@
+<section class="exercicio">
+  <h3>Exercício</h3>
+
+  <div class="enunciado">
+    <h6>Exercício: funcionários por departamento</h6>
+    <ol>
+      <li>
+        A lista de departamentos e o <code>&lt;router-outlet /&gt;</code> ao lado
+        dela já existem em <code>departamentos/departamentos.html</code>, e o
+        componente <code>FuncionariosDepartamento</code> já está pronto.
+      </li>
+      <li>
+        Em <code>rotas-filhas.routes.ts</code>, adicione ao <code>children</code>
+        de <code>departamentos</code> a rota <code>:id</code> apontando para
+        <code>FuncionariosDepartamento</code> (antes da rota <code>**</code>).
+      </li>
+      <li>
+        Clique nos departamentos: a lista deve continuar à esquerda e os
+        funcionários aparecerem à direita, no outlet filho.
+      </li>
+    </ol>
+    <p class="dica-solucao">Solução de referência em <code>solucao/rotas-filhas.routes.ts</code>.</p>
+  </div>
+
+  <div class="saida-rota">
+    <router-outlet />
+  </div>
+</section>

@@ -1,0 +1,16 @@
+<div class="colunas">
+  <div>
+    <h4>Departamentos</h4>
+    <ul>
+      @for (departamento of departamentos; track departamento.id) {
+        <li>
+          <a [routerLink]="[departamento.id]" routerLinkActive="ativo">{{ departamento.nome }}</a>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="filha">
+    <router-outlet />
+  </div>
+</div>

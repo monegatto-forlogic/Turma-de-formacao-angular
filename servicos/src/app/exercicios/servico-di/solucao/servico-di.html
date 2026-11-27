@@ -1,0 +1,12 @@
+<h6>Exercício: lista de tarefas com TarefasService (solução)</h6>
+
+<input type="text" #tarefaInput placeholder="Nova tarefa" />
+<button type="button" (click)="adicionar(tarefaInput.value); tarefaInput.value = ''">Adicionar</button>
+
+<ul>
+  @for (tarefa of tarefas(); track $index) {
+    <li>{{ tarefa }}</li>
+  } @empty {
+    <li>Nenhuma tarefa.</li>
+  }
+</ul>

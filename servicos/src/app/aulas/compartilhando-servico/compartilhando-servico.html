@@ -1,0 +1,47 @@
+<p>
+  Dois componentes irmãos — <code>app-criar-curso</code> (que contém
+  <code>app-receber-curso-criado</code>) e <code>app-cursos</code> — injetam o
+  mesmo <code>CursosService</code>. Adicione um curso de um lado e veja a lista
+  do outro lado e a mensagem de "último curso" atualizarem juntas.
+</p>
+
+<div class="componentes">
+  <app-criar-curso />
+  <app-cursos />
+</div>
+
+<h5>Adaptação Angular 20</h5>
+<p>
+  No curso original, <code>CriarCursoComponent</code> e
+  <code>CursosComponent</code> declaravam <code>providers: [CursosService]</code>,
+  então cada um tinha a <em>sua própria</em> instância e a lista de um não
+  enxergava os cursos do outro. Para contornar isso, o serviço tinha um
+  <code>EventEmitter</code> de instância (<code>emitirCursoCriado</code>, ouvido
+  pelo <code>ReceberCursoCriadoComponent</code>) e um
+  <code>static criouNovoCurso = new EventEmitter()</code> — um campo estático,
+  compartilhado entre todas as instâncias, ouvido pelo
+  <code>CursosComponent</code> com <code>subscribe()</code> no
+  <code>ngOnInit</code> (e sem nunca cancelar a inscrição).
+</p>
+<p>
+  Aqui o serviço é <code>providedIn: 'root'</code> e nenhum componente redeclara
+  <code>providers</code>: existe uma única instância, e o estado mora nela. A
+  lista é um <code>signal&lt;string[]&gt;</code> privado, exposto aos componentes
+  com <code>.asReadonly()</code> (eles leem, mas não conseguem dar
+  <code>set()</code>), e o "último curso criado" e o total de criados são
+  <code>computed()</code> derivados dela. Os componentes apenas leem esses sinais no template —
+  sem <code>subscribe</code>, sem <code>ngOnInit</code>, sem vazamento de
+  inscrição. <code>EventEmitter</code> fica reservado para o
+  <code>output()</code> de componentes; ele nunca foi pensado para serviços.
+</p>
+<p>
+  Se você precisa de um <em>evento</em> (algo que acontece, e não um estado),
+  a alternativa com RxJS é um <code>Subject</code> privado exposto como
+  Observable:
+</p>
+<pre><code>private cursoCriado = new Subject&lt;string&gt;();
+readonly cursoCriado$ = this.cursoCriado.asObservable();
+// em addCurso(): this.cursoCriado.next(curso);
+// no componente: this.cursosService.cursoCriado$
+//   .pipe(takeUntilDestroyed())
+//   .subscribe((curso) =&gt; ...);</code></pre>

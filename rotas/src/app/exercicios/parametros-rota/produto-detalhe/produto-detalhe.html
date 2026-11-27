@@ -1,0 +1,10 @@
+<h4>Detalhe do produto</h4>
+
+@if (produto(); as produto) {
+  <p><strong>{{ produto.nome }}</strong></p>
+  <p>Preço: {{ produto.preco | currency: 'BRL' }}</p>
+} @else {
+  <p>Produto não carregado.</p>
+}
+
+<p><a routerLink="..">Voltar para a lista</a></p>

@@ -1,0 +1,13 @@
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.6rem;
+}
+
+.erro {
+  color: #c62828;
+}
+
+button {
+  margin-right: 0.75rem;
+}

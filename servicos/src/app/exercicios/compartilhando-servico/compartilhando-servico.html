@@ -1,0 +1,14 @@
+<div class="enunciado">
+  <h6>Exercício: placar compartilhado</h6>
+  <ol>
+    <li>A mesa (<code>placar-botoes</code>) já grava os pontos no <code>PlacarService</code>. Clique nos botões e repare que o telão não muda.</li>
+    <li>Em <code>placar-painel/placar-painel.ts</code>, injete o <code>PlacarService</code> com <code>inject()</code>.</li>
+    <li>Troque os signals locais <code>timeA</code>, <code>timeB</code> e <code>lider</code> pelos sinais somente leitura do serviço. Os dois componentes irmãos passam a mostrar o mesmo placar, porque usam a mesma instância (singleton do root).</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/placar-painel.ts</code>.</p>
+</div>
+
+<div class="componentes">
+  <app-ex-placar-botoes />
+  <app-ex-placar-painel />
+</div>

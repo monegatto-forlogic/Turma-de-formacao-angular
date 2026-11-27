@@ -1,0 +1,77 @@
+<p>
+  Busca bibliotecas na API pública do <a href="https://cdnjs.com/api" target="_blank" rel="noopener">cdnjs</a>
+  (precisa de internet; não usa o backend fake).
+</p>
+
+<div class="acoes">
+  <input
+    type="text"
+    [formControl]="campoBusca"
+    placeholder="Pesquisar libs (ex.: angular)"
+    aria-label="Pesquisar bibliotecas"
+    (keydown.enter)="pesquisar()"
+  />
+  <button type="button" class="primario" (click)="pesquisar()">Pesquisar</button>
+</div>
+
+@if (erro()) {
+  <p class="mensagem-erro">Não foi possível consultar o cdnjs. Verifique sua conexão.</p>
+}
+
+@if (resposta()) {
+  <p>
+    <strong>{{ total() }}</strong> registros encontrados.
+    @if (total() > LIMITE_EXIBIDO) {
+      (mostrando os {{ LIMITE_EXIBIDO }} primeiros)
+    }
+  </p>
+
+  <table class="tabela">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Versão</th>
+        <th>Descrição</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (biblioteca of resultados(); track biblioteca.name) {
+        <tr>
+          <td>
+            @if (biblioteca.homepage) {
+              <a [href]="biblioteca.homepage" target="_blank" rel="noopener">{{ biblioteca.name }}</a>
+            } @else {
+              {{ biblioteca.name }}
+            }
+          </td>
+          <td>{{ biblioteca.version }}</td>
+          <td>{{ biblioteca.description }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+
+<h5>Adaptação Angular 20</h5>
+<ul>
+  <li>
+    O pipeline é o mesmo do curso original: <code>valueChanges</code> → <code>map(trim)</code> →
+    <code>filter(length &gt; 1)</code> → <code>debounceTime(200)</code> → <code>distinctUntilChanged()</code>
+    → <code>switchMap</code> para a requisição.
+  </li>
+  <li>
+    <code>new FormControl()</code> (sem tipo) virou <code>new FormControl('', &#123; nonNullable: true &#125;)</code>,
+    então <code>valor.trim()</code> é seguro sem checar <code>null</code>.
+  </li>
+  <li>
+    <code>results$: Observable&lt;any&gt;</code> + <code>tap(res =&gt; this.total = res.total)</code> viraram
+    interfaces (<code>RespostaCdnjs</code>), <code>toSignal()</code> para a resposta e <code>computed()</code>
+    para o total — sem <code>any</code> e sem efeito colateral no <code>tap</code>.
+  </li>
+  <li>
+    O <code>onSearch()</code> original reatribuía <code>results$</code> com <code>HttpParams</code>; aqui o
+    botão "Pesquisar" emite num <code>Subject</code> unido ao fluxo da digitação com <code>merge</code>, e o
+    <code>HttpParams</code> (<code>search</code>, <code>fields</code>) monta a query em um só lugar. Um
+    <code>catchError</code> dentro do <code>switchMap</code> mantém a busca viva após um erro.
+  </li>
+</ul>

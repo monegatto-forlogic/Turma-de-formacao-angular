@@ -1,0 +1,32 @@
+<section class="exercicio">
+  <h3>Exercício</h3>
+
+  <div class="enunciado">
+    <h6>Exercício: rotas de uma loja</h6>
+    <ol>
+      <li>
+        Os componentes <code>Produtos</code>, <code>Contato</code> e
+        <code>NaoEncontrada</code> e os links abaixo já existem, mas o array em
+        <code>configurando-rotas.routes.ts</code> está vazio — hoje, qualquer
+        link cai na página 404 do app inteiro.
+      </li>
+      <li>Adicione as rotas <code>produtos</code> e <code>contato</code>, cada uma com um <code>title</code>.</li>
+      <li>Redirecione o caminho vazio (<code>''</code>) para <code>produtos</code>.</li>
+      <li>
+        Adicione a rota curinga <code>**</code> por último e confira que o
+        "Link quebrado" passa a abrir aqui dentro, abaixo dos links.
+      </li>
+    </ol>
+    <p class="dica-solucao">Solução de referência em <code>solucao/configurando-rotas.routes.ts</code>.</p>
+  </div>
+
+  <nav class="links-rota">
+    <a routerLink="produtos" routerLinkActive="ativo">Produtos</a>
+    <a routerLink="contato" routerLinkActive="ativo">Contato</a>
+    <a routerLink="promocoes-secretas" routerLinkActive="ativo">Link quebrado</a>
+  </nav>
+
+  <div class="saida-rota">
+    <router-outlet />
+  </div>
+</section>

@@ -1,0 +1,20 @@
+<div class="enunciado">
+  <h6>Exercício: lista de tarefas com TarefasService</h6>
+  <ol>
+    <li>Em <code>servico-di.ts</code>, injete o <code>TarefasService</code> com <code>inject()</code> — sem <code>new</code> e sem parâmetro no construtor.</li>
+    <li>Troque o signal local <code>tarefas</code> por <code>listar()</code> do serviço.</li>
+    <li>Implemente <code>adicionar()</code> delegando para o serviço. Digite uma tarefa e clique em "Adicionar": ela deve aparecer na lista.</li>
+  </ol>
+  <p class="dica-solucao">Solução de referência em <code>solucao/servico-di.ts</code>.</p>
+</div>
+
+<input type="text" #tarefaInput placeholder="Nova tarefa" />
+<button type="button" (click)="adicionar(tarefaInput.value); tarefaInput.value = ''">Adicionar</button>
+
+<ul>
+  @for (tarefa of tarefas(); track $index) {
+    <li>{{ tarefa }}</li>
+  } @empty {
+    <li>Nenhuma tarefa — o componente ainda não está ligado ao <code>TarefasService</code>.</li>
+  }
+</ul>

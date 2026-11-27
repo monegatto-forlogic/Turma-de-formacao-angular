@@ -1,0 +1,10 @@
+@if (departamento(); as departamento) {
+  <h4>Funcionários — {{ departamento.nome }}</h4>
+  <ul>
+    @for (funcionario of departamento.funcionarios; track funcionario) {
+      <li>{{ funcionario }}</li>
+    }
+  </ul>
+} @else {
+  <p>Departamento {{ id() }} não encontrado.</p>
+}

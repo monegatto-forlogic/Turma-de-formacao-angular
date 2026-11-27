@@ -1,0 +1,27 @@
+<section class="exercicio">
+  <h3>Exercício</h3>
+
+  <div class="enunciado">
+    <h6>Exercício: detalhe de produto pela URL</h6>
+    <ol>
+      <li>
+        A lista já gera links para <code>produtos/:id</code>, mas o detalhe
+        sempre mostra "Produto não carregado".
+      </li>
+      <li>
+        Em <code>produto-detalhe/produto-detalhe.ts</code>, declare o input
+        <code>id</code> (o Router vai preenchê-lo com o parâmetro da URL).
+      </li>
+      <li>
+        Troque o <code>computed()</code> de <code>produto</code> para buscar o
+        produto no <code>ProdutosService</code> pelo id (lembre: o parâmetro
+        chega como <code>string</code>).
+      </li>
+    </ol>
+    <p class="dica-solucao">Solução de referência em <code>solucao/produto-detalhe.ts</code>.</p>
+  </div>
+
+  <div class="saida-rota">
+    <router-outlet />
+  </div>
+</section>

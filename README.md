@@ -25,6 +25,9 @@ Cada módulo abaixo é um workspace Angular 20 independente (standalone, sem `Ng
 | Diretivas | [`diretivas/`](diretivas) | `curso-angular/diretivas` |
 | Pipes (filtros) | [`pipes/`](pipes) | `curso-angular/pipes` |
 | Reactive Forms | [`reactive-forms/`](reactive-forms) | `curso-angular/forms` (parte reativa) |
+| Serviços e injeção de dependência | [`servicos/`](servicos) | `curso-angular/servicos` |
+| Rotas | [`rotas/`](rotas) | `curso-angular/rotas` (sem guardas — ver mini-doc) |
+| Requisições HTTP | [`requests-http/`](requests-http) | `curso-angular/requests-http` |
 
 Para rodar qualquer módulo:
 
@@ -33,6 +36,8 @@ cd <pasta-do-modulo>
 npm install
 npm start
 ```
+
+O módulo `requests-http` também precisa do backend fake rodando em outro terminal (`npm run api`) — detalhes no [README do módulo](requests-http/README.md).
 
 ## Mini-docs
 
